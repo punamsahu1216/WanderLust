@@ -1,0 +1,160 @@
+<!-- WanderLust Executive Pure Glassmorphism Loader -->
+<div
+  id="wlAuthLoader"
+  class="wl-loader-overlay"
+  role="status"
+  aria-live="polite"
+  aria-hidden="true"
+>
+  <div class="wl-loader-stage">
+    <!-- Large Pure Glass Orb + Dual Shimmer Ring + Floating WL Logo -->
+    <div class="wl-glass-orbit">
+      <span class="wl-orbit-ring" aria-hidden="true"></span>
+      <span class="wl-orbit-ring-soft" aria-hidden="true"></span>
+
+      <div class="wl-logo-frame">
+        <img
+          id="wlLoaderLogoImg"
+          src="/images/wl-logo.png"
+          alt="WanderLust Logo"
+          class="wl-loader-logo"
+          onerror="this.style.display='none'; document.getElementById('wlLoaderFallback').style.display='inline-block';"
+        />
+        <span id="wlLoaderFallback" class="wl-loader-fallback" style="display: none;">WL</span>
+      </div>
+    </div>
+
+    <!-- Clean Professional Status Copy -->
+    <p id="wlLoaderTitle" class="wl-loader-title">Signing you in...</p>
+    <span id="wlLoaderSub" class="wl-loader-sub">Preparing your journey</span>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const overlay = document.getElementById("wlAuthLoader");
+    const titleEl = document.getElementById("wlLoaderTitle");
+    const subEl = document.getElementById("wlLoaderSub");
+    if (!overlay) return;
+
+    let autoCloseTimer = null;
+
+    function openWlLoader(title, sub, isClientSearch = false) {
+      if (titleEl && title) titleEl.textContent = title;
+      if (subEl && sub) subEl.textContent = sub;
+      overlay.classList.add("is-active");
+      overlay.setAttribute("aria-hidden", "false");
+
+      clearTimeout(autoCloseTimer);
+      // Agar search/form AJAX se chalta hai (page reload nahi hota), toh 650ms baad loader band hokar result/no-result dikhaye
+      if (isClientSearch) {
+        autoCloseTimer = setTimeout(closeWlLoader, 650);
+      }
+    }
+
+    function closeWlLoader() {
+      clearTimeout(autoCloseTimer);
+      overlay.classList.remove("is-active");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+
+    function resolveActionCopy(form, submitter) {
+      // 1. Search Form Check
+      if (
+        form.classList.contains("search-form") ||
+        form.getAttribute("role") === "search"
+      ) {
+        const searchInput = form.querySelector('input[name="search"], input[type="search"]');
+        const query = searchInput ? searchInput.value.trim() : "";
+        return {
+          title: query ? `Searching "${query}"...` : "Searching destinations...",
+          sub: "Finding the best stays for you",
+          isSearch: true,
+        };
+      }
+
+      const formAction = (form.getAttribute("action") || "").toLowerCase();
+      const btnAction = submitter
+        ? (submitter.getAttribute("formaction") || "").toLowerCase()
+        : "";
+      const action = btnAction || formAction || window.location.pathname.toLowerCase();
+
+      const methodInput = form.querySelector('input[name="_method"]');
+      const btnMethod = submitter
+        ? (submitter.getAttribute("formmethod") || "").toUpperCase()
+        : "";
+      const formMethod = (btnMethod || form.getAttribute("method") || "GET").toUpperCase();
+
+      let overrideMethod = (methodInput ? methodInput.value : "").toUpperCase();
+      if (!overrideMethod && action.includes("_method=")) {
+        const match = action.match(/_method=([a-z]+)/i);
+        if (match) overrideMethod = match[1].toUpperCase();
+      }
+
+      const isDelete =
+        overrideMethod === "DELETE" ||
+        action.includes("/delete") ||
+        Boolean(submitter && submitter.closest('[data-wl-action="delete"]'));
+
+      const isEdit =
+        overrideMethod === "PUT" ||
+        overrideMethod === "PATCH" ||
+        Boolean(submitter && submitter.closest('[data-wl-action="edit"]'));
+
+      const isReview =
+        action.includes("/reviews") ||
+        Boolean(form.closest(".review-form, .reviews-section, #reviewForm"));
+
+      const isListing =
+        action.includes("/listings") ||
+        window.location.pathname.toLowerCase().includes("/listings");
+
+      if (isReview && isDelete) {
+        return { title: "Deleting review...", sub: "Removing feedback from stay" };
+      }
+      if (isReview) {
+        return { title: "Adding review...", sub: "Publishing your stay feedback" };
+      }
+      if (isListing && isDelete) {
+        return { title: "Deleting listing...", sub: "Removing stay from WanderLust" };
+      }
+      if (isListing && isEdit) {
+        return { title: "Updating listing...", sub: "Saving your stay edits" };
+      }
+      if (isListing && formMethod === "POST") {
+        return { title: "Creating listing...", sub: "Publishing your new stay" };
+      }
+      return null;
+    }
+
+    // Bubble phase (false) use kiya gaya hai taaki agar kisi aur script ne submit roka ho toh loader stuck na ho
+    document.addEventListener(
+      "submit",
+      function (event) {
+        const form = event.target;
+        if (!(form instanceof HTMLFormElement)) return;
+
+        const submitter = event.submitter || document.activeElement;
+        const copy = resolveActionCopy(form, submitter);
+        if (!copy) return;
+
+        if (form.classList.contains("needs-validation") && !form.checkValidity()) {
+          return;
+        }
+
+        // Agar event.defaultPrevented true hai (live/client search), toh auto-close timer chalega
+        openWlLoader(copy.title, copy.sub, Boolean(copy.isSearch && event.defaultPrevented));
+      },
+      false
+    );
+
+    window.wlLoader = {
+      show: openWlLoader,
+      hide: closeWlLoader,
+    };
+
+    window.addEventListener("DOMContentLoaded", closeWlLoader);
+    window.addEventListener("load", closeWlLoader);
+    window.addEventListener("pageshow", closeWlLoader);
+  })();
+</script>

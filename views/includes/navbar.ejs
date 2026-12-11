@@ -1,0 +1,71 @@
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container-fluid">
+    <!-- 1. Brand (Static — No Hover, Active, or Click Navigation) -->
+    <span class="navbar-brand brand-mark" role="img" aria-label="WanderLust">
+      <span class="brand-emblem" aria-hidden="true">
+        <img
+          src="/images/wl-logo.png"
+          alt="WanderLust Logo"
+          class="wl-nav-logo-img"
+        />
+      </span>
+      <span class="brand-wordmark">WanderLust</span>
+    </span>
+
+    <!-- 2. Dark Mode Toggle (Top Navbar: Desktop Right Corner | Mobile Row 1 Right) -->
+    <button
+      type="button"
+      id="themeToggleBtn"
+      class="btn btn-sm rounded-pill theme-toggle-btn"
+      aria-label="Toggle Dark/Light Mode"
+      title="Toggle Theme"
+    >
+      <i class="fa-solid fa-moon" aria-hidden="true"></i>
+    </button>
+
+    <!-- 3. Search + Mobile Hamburger (Desktop Right Corner | Mobile Row 2 Full Width) -->
+    <div class="mobile-search-row">
+      <form class="d-flex search-form" role="search" action="/listings" method="GET">
+        <input
+          class="form-control search-inp"
+          type="search"
+          name="search"
+          placeholder="Search Places, Destinations..."
+          aria-label="Search"
+          value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+        />
+        <button class="btn search-btn" type="submit" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span class="search-btn-text">Search</span>
+        </button>
+      </form>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNavAltMarkup"
+        aria-controls="navbarNavAltMarkup"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <!-- 4. Nav Links (Desktop: Right after WanderLust | Mobile: Collapsible Dropdown) -->
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav nav-main-links">
+        <a class="nav-link" href="/listings">Explore</a>
+        <a class="nav-link" href="/listings/new">Add new Listing</a>
+        <% if (!currUser) { %>
+        <a class="nav-link" href="/signup"><b>Sign up</b></a>
+        <a class="nav-link" href="/login"><b>Log in</b></a>
+        <% } %>
+        <% if (currUser) { %>
+        <a class="nav-link" href="/logout"><b>Log out</b></a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

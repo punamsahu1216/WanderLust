@@ -1,0 +1,108 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="auth-page-wrap">
+  <div class="auth-card forgot-card">
+    <h1 class="auth-title">Reset your password</h1>
+    <p class="auth-subtitle">
+      Verify your username and registered email to set a new password.
+    </p>
+
+    <form
+      action="/forgot"
+      method="POST"
+      class="needs-validation forgot-form auth-form"
+      novalidate
+    >
+      <!-- Username -->
+      <div class="wl-field-group">
+        <label for="forgotUsername" class="form-label">Username</label>
+        <div class="wl-field-box">
+          <span class="wl-field-symbol" aria-hidden="true">
+            <i class="fa-regular fa-user"></i>
+          </span>
+          <input
+            type="text"
+            name="username"
+            id="forgotUsername"
+            class="form-control wl-field-input"
+            placeholder="Enter your username"
+            autocomplete="username"
+            required
+          />
+        </div>
+        <div class="invalid-feedback">Enter your username.</div>
+      </div>
+
+      <!-- Registered Email -->
+      <div class="wl-field-group">
+        <label for="forgotEmail" class="form-label">Registered Email</label>
+        <div class="wl-field-box">
+          <span class="wl-field-symbol" aria-hidden="true">
+            <i class="fa-regular fa-envelope"></i>
+          </span>
+          <input
+            type="email"
+            name="email"
+            id="forgotEmail"
+            class="form-control wl-field-input"
+            placeholder="name@example.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+        <div class="invalid-feedback">Enter a valid email address.</div>
+      </div>
+
+      <!-- New Password -->
+      <div class="wl-field-group">
+        <label for="newPassword" class="form-label">New Password</label>
+        <div class="wl-field-box wl-has-toggle">
+          <span class="wl-field-symbol" aria-hidden="true">
+            <i class="fa-solid fa-lock"></i>
+          </span>
+          <input
+            type="password"
+            name="newPassword"
+            id="newPassword"
+            class="form-control wl-field-input"
+            placeholder="Minimum 6 characters"
+            minlength="6"
+            autocomplete="new-password"
+            required
+          />
+          <button
+            type="button"
+            class="password-toggle-btn"
+            data-target="newPassword"
+            aria-label="Show password"
+          >
+            <i class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+        <div class="invalid-feedback">Password must be at least 6 characters.</div>
+      </div>
+
+      <button type="submit" class="btn auth-submit-btn">Update Password</button>
+    </form>
+
+    <div class="auth-footer">
+      <span>Remembered your password?</span>
+      <a href="/login" class="auth-switch-link">Back to Log in</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll(".password-toggle-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const input = document.getElementById(btn.dataset.target);
+      if (!input) return;
+      const isHidden = input.type === "password";
+      input.type = isHidden ? "text" : "password";
+      btn.innerHTML = isHidden
+        ? '<i class="fa-regular fa-eye-slash"></i>'
+        : '<i class="fa-regular fa-eye"></i>';
+      btn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+    });
+  });
+</script>

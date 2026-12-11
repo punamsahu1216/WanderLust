@@ -1,0 +1,893 @@
+/* ==========================================================================
+   EDIT LISTING PAGE — TARGETED TO YOUR EXACT edit.ejs MARKUP
+   ========================================================================== */
+
+/* Center & constrain the Edit Listing column */
+body > .container > .row.mt-3:has(form[action*="_method=PUT"]) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+body > .container > .row.mt-3:has(form[action*="_method=PUT"]) > .col-8.offset-2 {
+  width: 100% !important;
+  max-width: 740px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+/* Main Edit Form Card */
+body > .container > .row.mt-3:has(form[action*="_method=PUT"]) > .col-8.offset-2 > form {
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1.5px solid rgba(30, 58, 138, 0.16) !important;
+  border-radius: 22px !important;
+  padding: 2rem 2.2rem !important;
+  box-shadow:
+    0 18px 40px rgba(15, 23, 42, 0.08),
+    0 6px 18px rgba(30, 58, 138, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Original Listing Image label + compact stylish thumbnail */
+body > .container > .row.mt-3:has(form[action*="_method=PUT"]) form .mb-3:has(> img) > b {
+  display: inline-block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--navy-deep);
+  margin-bottom: 0.5rem;
+}
+
+body > .container > .row.mt-3:has(form[action*="_method=PUT"]) form .mb-3 > img {
+  display: block !important;
+  width: 100% !important;
+  max-width: 310px !important;
+  height: 175px !important;
+  min-height: 175px !important;
+  max-height: 175px !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  margin-top: 0.2rem;
+  border-radius: 16px !important;
+  border: 1.5px solid rgba(30, 58, 138, 0.22) !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12) !important;
+  transition: transform var(--t-med) var(--ease-luxury), box-shadow var(--t-med) var(--ease-luxury);
+}
+
+body > .container > .row.mt-3:has(form[action*="_method=PUT"]) form .mb-3 > img:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 14px 28px rgba(30, 58, 138, 0.2) !important;
+}
+
+/* Price + Country inner row alignment inside Edit form */
+body > .container > .row.mt-3:has(form[action*="_method=PUT"]) form > .row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+  --bs-gutter-x: 1rem;
+  --bs-gutter-y: 0.25rem;
+  row-gap: 0.25rem !important;
+  margin-left: calc(-0.5 * var(--bs-gutter-x)) !important;
+  margin-right: calc(-0.5 * var(--bs-gutter-x)) !important;
+}
+
+body > .container > .row.mt-3:has(form[action*="_method=PUT"]) form > .row > .col-md-4,
+body > .container > .row.mt-3:has(form[action*="_method=PUT"]) form > .row > .col-md-8 {
+  padding-left: calc(0.5 * var(--bs-gutter-x)) !important;
+  padding-right: calc(0.5 * var(--bs-gutter-x)) !important;
+}
+
+/* Upload New Image file input polish */
+body > .container > .row.mt-3:has(form[action*="_method=PUT"]) input#image[type="file"].form-control {
+  padding: 0.56rem 0.85rem !important;
+  border-radius: 12px !important;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+body > .container > .row.mt-3:has(form[action*="_method=PUT"]) input#image[type="file"]::file-selector-button {
+  margin-right: 0.85rem;
+  padding: 0.42rem 0.95rem;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #172554 0%, #1e3a8a 100%);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: background var(--t-fast) ease;
+}
+
+body > .container > .row.mt-3:has(form[action*="_method=PUT"]) input#image[type="file"]::file-selector-button:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+}
+
+/* Edit submit button polish */
+body > .container > .row.mt-3:has(form[action*="_method=PUT"]) button.edit-btn {
+  margin-top: 0.85rem !important;
+  padding: 0.74rem 2.1rem !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.015em;
+}
+
+/* Dark Mode for Edit Page */
+.dark-mode body > .container > .row.mt-3:has(form[action*="_method=PUT"]) > .col-8.offset-2 > form {
+  background: rgba(15, 23, 48, 0.94) !important;
+  border-color: rgba(165, 180, 252, 0.24) !important;
+  box-shadow: 0 20px 44px rgba(2, 6, 23, 0.65) !important;
+}
+
+.dark-mode body > .container > .row.mt-3:has(form[action*="_method=PUT"]) form .mb-3:has(> img) > b {
+  color: #e2e8f0;
+}
+
+.dark-mode body > .container > .row.mt-3:has(form[action*="_method=PUT"]) form .mb-3 > img {
+  border-color: rgba(165, 180, 252, 0.34) !important;
+  box-shadow: 0 12px 26px rgba(2, 6, 23, 0.55) !important;
+}
+
+/* Tablet & Mobile Responsiveness */
+@media (max-width: 991.98px) {
+  body > .container > .row.mt-3:has(form[action*="_method=PUT"]) > .col-8.offset-2 {
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  body > .container > .row.mt-3:has(form[action*="_method=PUT"]) > .col-8.offset-2 {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  body > .container > .row.mt-3:has(form[action*="_method=PUT"]) > .col-8.offset-2 > form {
+    padding: 1.35rem 1.1rem !important;
+    border-radius: 16px !important;
+  }
+
+  body > .container > .row.mt-3:has(form[action*="_method=PUT"]) form .mb-3 > img {
+    max-width: 100% !important;
+    height: 155px !important;
+    min-height: 155px !important;
+    max-height: 155px !important;
+    border-radius: 12px !important;
+  }
+
+  body > .container > .row.mt-3:has(form[action*="_method=PUT"]) button.edit-btn {
+    width: 100%;
+  }
+}
+
+/* Center Floating Pill Toast (Same as New Listing Created!) */
+.wanderlust-center-toast {
+  position: fixed;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2000;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 18px 40px -8px rgba(15, 23, 66, 0.32), 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  pointer-events: none;
+  animation: toastPopIn 0.22s ease-out;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.wanderlust-center-toast .toast-check-badge {
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  background: #22c55e;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+
+.wanderlust-center-toast.toast-hide {
+  opacity: 0;
+  transform: translate(-50%, -58%);
+}
+
+@keyframes toastPopIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -44%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.dark-mode .wanderlust-center-toast {
+  background: rgba(24, 16, 52, 0.94);
+  color: #f5f3ff;
+  border-color: rgba(196, 181, 253, 0.32);
+  box-shadow: 0 20px 44px -8px rgba(5, 8, 30, 0.8);
+}
+
+/* =========================================================================
+   RESPONSIVE "EDIT LISTING" PAGE (DESKTOP, TABLET & MOBILE — THEME UNCHANGED)
+   ========================================================================= */
+
+body > .container > .row:has(form[action*="/listings/"][action*="_method=PUT"]),
+body > .container > .row:has(form[action*="/listings/"][method="POST"]) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  row-gap: 1rem !important;
+}
+
+/* Heading aligned cleanly above the edit card */
+body > .container > .row:has(form[action*="/listings/"][action*="_method=PUT"]) > h1,
+body > .container > .row:has(form[action*="/listings/"][action*="_method=PUT"]) > h2,
+body > .container > .row:has(form[action*="/listings/"][action*="_method=PUT"]) > h3,
+body > .container > .row:has(form[action*="/listings/"][method="POST"]) > h1,
+body > .container > .row:has(form[action*="/listings/"][method="POST"]) > h2,
+body > .container > .row:has(form[action*="/listings/"][method="POST"]) > h3 {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: 720px !important;
+  margin: 0.4rem auto 0.15rem !important;
+  font-size: clamp(1.45rem, 3.8vw, 1.95rem) !important;
+  line-height: 1.25 !important;
+}
+
+/* Edit form card wrapper */
+body > .container > .row:has(form[action*="/listings/"][action*="_method=PUT"]) > div:has(form),
+body > .container > .row:has(form[action*="/listings/"][method="POST"]) > div:has(form),
+.edit-listing-card {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: 720px !important;
+  margin: 0 auto 1.5rem !important;
+  padding: 2rem 1.85rem !important;
+  box-sizing: border-box !important;
+}
+
+/* Original Listing Image preview responsive sizing */
+form[action*="/listings/"] img {
+  max-width: 100% !important;
+  width: min(100%, 340px) !important;
+  height: auto !important;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Prevent horizontal overflow on Price + Country side-by-side row */
+form[action*="/listings/"] .row {
+  margin-left: -0.5rem !important;
+  margin-right: -0.5rem !important;
+  row-gap: 0.85rem;
+}
+
+form[action*="/listings/"] .row > [class*="col-"] {
+  padding-left: 0.5rem !important;
+  padding-right: 0.5rem !important;
+  min-width: 0;
+}
+
+form[action*="/listings/"] .form-control,
+form[action*="/listings/"] .form-select {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* Tablet & Mobile (<= 767.98px) */
+@media (max-width: 767.98px) {
+  body > .container > .row:has(form[action*="/listings/"][action*="_method=PUT"]) > div:has(form),
+  body > .container > .row:has(form[action*="/listings/"][method="POST"]) > div:has(form),
+  .edit-listing-card {
+    max-width: 100% !important;
+    padding: 1.5rem 1.2rem !important;
+    border-radius: 16px !important;
+  }
+
+  /* Stack Price and Country cleanly on mobile/tablet */
+  form[action*="/listings/"] .row > [class*="col-"] {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  form[action*="/listings/"] img {
+    width: 100% !important;
+    max-height: 200px;
+  }
+}
+
+/* Small Phones (<= 480px) */
+@media (max-width: 480px) {
+  body > .container > .row:has(form[action*="/listings/"][action*="_method=PUT"]) > h1,
+  body > .container > .row:has(form[action*="/listings/"][method="POST"]) > h1 {
+    font-size: 1.35rem !important;
+  }
+
+  body > .container > .row:has(form[action*="/listings/"][action*="_method=PUT"]) > div:has(form),
+  body > .container > .row:has(form[action*="/listings/"][method="POST"]) > div:has(form),
+  .edit-listing-card {
+    padding: 1.2rem 1rem !important;
+    border-radius: 14px !important;
+  }
+
+  form[action*="/listings/"] .form-label {
+    font-size: 0.88rem !important;
+  }
+
+  form[action*="/listings/"] .form-control,
+  form[action*="/listings/"] .form-select {
+    font-size: 0.9rem !important;
+    padding: 0.6rem 0.85rem !important;
+  }
+
+  form[action*="/listings/"] button[type="submit"] {
+    width: 100% !important;
+  }
+}
+
+/* =========================================================================
+   WANDERLUST — BOTTOM-LEFT CORNER TITLE & PRICE, HOVER-ONLY VIEW DETAILS
+   ========================================================================= */
+
+/* 1. Responsive Listing Grid */
+body > .container .row:has(.listing-card),
+body > .container .row:has(.card.col:not(.show-card):not(.mb-3):not(.review-card)) {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 1.35rem !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  align-items: stretch !important;
+}
+
+body > .container .row:has(.listing-card) > a,
+body > .container .row:has(.card.col:not(.show-card):not(.mb-3):not(.review-card)) > a {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-decoration: none !important;
+}
+
+/* 2. Card Base (Subtle Shadow & Soft Navy Glass Border Without Hover) */
+.card.col:not(.show-card):not(.mb-3):not(.review-card),
+.listing-card:not(.show-card) {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  background: #070e20 !important;
+  border: 1.25px solid rgba(96, 165, 250, 0.34) !important;
+  box-shadow: 0 8px 18px -6px rgba(2, 6, 23, 0.45) !important;
+  transform: scale(1) translateZ(0);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.32s ease !important;
+  isolation: isolate;
+}
+
+/* Remove Popular / Heart Pseudo-Elements Completely */
+.card.col:not(.show-card):not(.mb-3):not(.review-card)::before,
+.listing-card:not(.show-card)::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* 3. Full-Bleed Card Image */
+.card.col:not(.show-card):not(.mb-3):not(.review-card) .card-img-top:not(.show-img),
+.listing-card:not(.show-card) .card-img-top:not(.show-img) {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  border: none !important;
+  border-radius: 0 !important;
+  z-index: 1;
+  transform: scale(1);
+  transition:
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.32s ease !important;
+}
+
+/* 4. Bottom Dark Gradient Overlay */
+.card.col:not(.show-card):not(.mb-3):not(.review-card) .card-img-overlay,
+.listing-card:not(.show-card) .card-img-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  z-index: 2;
+  opacity: 1 !important;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 10, 24, 0.02) 0%,
+      rgba(5, 10, 24, 0.08) 48%,
+      rgba(6, 13, 32, 0.74) 75%,
+      rgba(4, 9, 22, 0.96) 100%
+    ) !important;
+  transition: background 0.32s ease !important;
+}
+
+/* 5. Hover-Only "View Details →" Pill Button (Dark Navy Bluish Text) */
+.card.col:not(.show-card):not(.mb-3):not(.review-card)::after,
+.listing-card:not(.show-card)::after {
+  content: "View Details \2192";
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 4;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #172554;
+  background: rgba(239, 246, 255, 0.96);
+  border: 1px solid rgba(30, 58, 138, 0.45);
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.65);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px) scale(0.95);
+  pointer-events: none;
+  transition:
+    opacity 0.24s ease,
+    visibility 0.24s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s ease;
+}
+
+/* 6. Exact Bottom-Left Corner Title & Crescent Moon Price */
+.card.col:not(.show-card):not(.mb-3):not(.review-card) .card-body,
+.listing-card:not(.show-card) .card-body {
+  position: absolute !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  z-index: 3;
+  margin-top: 0 !important;
+  padding: 0 7.2rem 0.65rem 0.75rem !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: padding-right 0.25s ease;
+}
+
+.card.col:not(.show-card):not(.mb-3):not(.review-card) .card-body::after,
+.listing-card:not(.show-card) .card-body::after {
+  content: none !important;
+  display: none !important;
+}
+
+.card.col:not(.show-card):not(.mb-3):not(.review-card) .card-text,
+.listing-card:not(.show-card) .card-text {
+  position: relative;
+  margin: 0 !important;
+  padding-left: 1.12rem !important;
+  color: #cbd5e1 !important;
+  font-size: 0.84rem !important;
+  font-weight: 500 !important;
+  line-height: 1.38 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  text-shadow: 0 2px 10px rgba(2, 6, 23, 0.95);
+}
+
+.card.col:not(.show-card):not(.mb-3):not(.review-card) .card-text::before,
+.listing-card:not(.show-card) .card-text::before {
+  content: "\263E";
+  position: absolute;
+  left: 0;
+  bottom: 0.03rem;
+  font-size: 0.86rem;
+  line-height: 1;
+  color: #60a5fa;
+}
+
+.card.col:not(.show-card):not(.mb-3):not(.review-card) .card-text b,
+.listing-card:not(.show-card) .card-text b {
+  display: block !important;
+  margin-left: -1.12rem !important;
+  margin-bottom: 0.16rem !important;
+  color: #ffffff !important;
+  font-size: 0.98rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* 7. Hover Effect — Glow, Scale 1.04, Image Zoom & Reveal "View Details →" */
+.card.col:not(.show-card):not(.mb-3):not(.review-card):hover,
+.listing-card:not(.show-card):hover,
+.listing-link:hover .listing-card {
+  transform: scale(1.04) !important;
+  border-color: rgba(147, 197, 253, 0.92) !important;
+  box-shadow:
+    0 0 0 2px rgba(96, 165, 250, 0.78),
+    0 0 32px rgba(59, 130, 246, 0.65),
+    0 0 52px rgba(99, 102, 241, 0.4),
+    0 20px 40px rgba(2, 6, 23, 0.9) !important;
+  z-index: 6;
+}
+
+.card.col:not(.show-card):not(.mb-3):not(.review-card):hover .card-img-top:not(.show-img),
+.listing-card:not(.show-card):hover .card-img-top:not(.show-img),
+.listing-link:hover .listing-card .card-img-top:not(.show-img) {
+  transform: scale(1.08) !important;
+  filter: brightness(0.9) contrast(1.06);
+}
+
+.card.col:not(.show-card):not(.mb-3):not(.review-card):hover .card-img-overlay,
+.listing-card:not(.show-card):hover .card-img-overlay,
+.listing-link:hover .listing-card .card-img-overlay {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 11, 26, 0.2) 0%,
+      rgba(9, 17, 40, 0.28) 45%,
+      rgba(6, 13, 32, 0.82) 72%,
+      rgba(4, 9, 22, 0.97) 100%
+    ) !important;
+}
+
+.card.col:not(.show-card):not(.mb-3):not(.review-card):hover::after,
+.listing-card:not(.show-card):hover::after,
+.listing-link:hover .listing-card::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+/* 8. Responsive Grid Breakpoints */
+@media (max-width: 1199.98px) {
+  body > .container .row:has(.listing-card),
+  body > .container .row:has(.card.col:not(.show-card):not(.mb-3):not(.review-card)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 1.2rem !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  body > .container .row:has(.listing-card),
+  body > .container .row:has(.card.col:not(.show-card):not(.mb-3):not(.review-card)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.1rem !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  body > .container .row:has(.listing-card),
+  body > .container .row:has(.card.col:not(.show-card):not(.mb-3):not(.review-card)) {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  .card.col:not(.show-card):not(.mb-3):not(.review-card),
+  .listing-card:not(.show-card) {
+    border-radius: 18px !important;
+  }
+
+  .card.col:not(.show-card):not(.mb-3):not(.review-card) .card-body,
+  .listing-card:not(.show-card) .card-body {
+    padding: 0 6.6rem 0.55rem 0.65rem !important;
+  }
+
+  .card.col:not(.show-card):not(.mb-3):not(.review-card)::after,
+  .listing-card:not(.show-card)::after {
+    right: 0.65rem;
+    bottom: 0.6rem;
+    padding: 0.36rem 0.78rem;
+    font-size: 0.74rem;
+  }
+}
+
+/* =========================================================================
+   SINGLE DROPDOWN ARROW ON CATEGORY SELECT (DARK + LIGHT MODE)
+   ========================================================================= */
+
+#category.form-select,
+body.dark-mode #category.form-select,
+html.dark-mode #category.form-select,
+body:not(.dark-mode) #category.form-select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.9rem center !important;
+  background-size: 16px 16px !important;
+  padding-right: 2.75rem !important;
+  cursor: pointer !important;
+}
+
+body.dark-mode #category.form-select,
+html.dark-mode #category.form-select {
+  background-color: #0b1120 !important;
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.35) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f8fafc' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
+}
+
+body.dark-mode #category.form-select option,
+html.dark-mode #category.form-select option {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+body:not(.dark-mode) #category.form-select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
+}
+
+/* =========================================================================
+   RESPONSIVE FLASH POPUP (.wl-flash-alert) — FULL VISIBILITY ON ALL SCREENS
+   ========================================================================= */
+
+html body .alert.wl-flash-alert,
+html body .alert-dismissible.wl-flash-alert {
+  position: fixed !important;
+  top: 84px !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translateX(-50%) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: nowrap !important;
+  gap: 0.65rem !important;
+  width: max-content !important;
+  min-width: 0 !important;
+  max-width: calc(100vw - 32px) !important;
+  margin: 0 !important;
+  padding: 0.65rem 1.2rem 0.65rem 1.15rem !important;
+  border-radius: 9999px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  z-index: 1095 !important;
+}
+
+html body .alert.wl-flash-alert::before,
+html body .alert.wl-flash-alert::after,
+html body .wl-flash-badge::before,
+html body .wl-flash-badge::after {
+  content: none !important;
+  display: none !important;
+}
+
+html body .wl-flash-badge {
+  flex: 0 0 26px !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  background-color: #22c55e !important;
+  color: #ffffff !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0.78rem !important;
+  line-height: 1 !important;
+}
+
+html body .alert-danger.wl-flash-alert .wl-flash-badge {
+  background-color: #ef4444 !important;
+}
+
+html body .wl-flash-badge i {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  color: #ffffff !important;
+}
+
+html body .wl-flash-text {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  padding-right: 0.2rem !important;
+}
+
+html body .wl-flash-close.btn-close {
+  position: static !important;
+  flex: 0 0 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+  padding: 0 !important;
+  margin: 0 0 0 0.25rem !important;
+  background-size: 10px 10px !important;
+  opacity: 0.78 !important;
+}
+
+html body .wl-flash-close.btn-close:hover {
+  opacity: 1 !important;
+}
+
+/* Dark Mode Support */
+html body.dark-mode .alert-success.wl-flash-alert {
+  background-color: rgba(15, 23, 42, 0.95) !important;
+  color: #f8fafc !important;
+  border: 1.5px solid rgba(74, 222, 128, 0.45) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+html body.dark-mode .alert-danger.wl-flash-alert {
+  background-color: rgba(15, 23, 42, 0.95) !important;
+  color: #fecaca !important;
+  border: 1.5px solid rgba(248, 113, 113, 0.45) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+html body.dark-mode .wl-flash-close.btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%) !important;
+}
+
+/* Tablet (<= 991.98px) */
+@media (max-width: 991.98px) {
+  html body .alert.wl-flash-alert,
+  html body .alert-dismissible.wl-flash-alert {
+    top: 118px !important;
+    max-width: calc(100vw - 28px) !important;
+    padding: 0.56rem 1.05rem 0.56rem 1rem !important;
+    gap: 0.55rem !important;
+    font-size: 0.88rem !important;
+  }
+
+  html body .wl-flash-badge {
+    flex: 0 0 23px !important;
+    width: 23px !important;
+    height: 23px !important;
+    font-size: 0.72rem !important;
+  }
+}
+
+/* Mobile (<= 575.98px — 380px view par clean breathing room & no right clipping) */
+@media (max-width: 575.98px) {
+  html body .alert.wl-flash-alert,
+  html body .alert-dismissible.wl-flash-alert {
+    top: 116px !important;
+    max-width: calc(100vw - 28px) !important;
+    padding: 0.5rem 0.92rem 0.5rem 0.85rem !important;
+    gap: 0.45rem !important;
+    font-size: 0.78rem !important;
+    line-height: 1.25 !important;
+  }
+
+  html body .wl-flash-badge {
+    flex: 0 0 21px !important;
+    width: 21px !important;
+    height: 21px !important;
+    font-size: 0.68rem !important;
+  }
+
+  html body .wl-flash-close.btn-close {
+    flex: 0 0 14px !important;
+    width: 14px !important;
+    height: 14px !important;
+    margin-left: 0.15rem !important;
+    background-size: 9px 9px !important;
+  }
+}
+/* =========================================================================
+   RESPONSIVE EDIT & DELETE BUTTONS — EQUAL ROW ON MOBILE + CLEAN ON DESKTOP
+   ========================================================================= */
+
+/* Direct parent of Edit link & Delete form */
+body > .container a[href*="/edit"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 1.45rem !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+  vertical-align: middle !important;
+}
+
+body > .container form[action*="_method=DELETE"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  vertical-align: middle !important;
+}
+
+body > .container form[action*="_method=DELETE"] button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 1.45rem !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+}
+
+/* Mobile View (<= 575.98px): Put Edit & Delete side-by-side equally */
+@media (max-width: 575.98px) {
+  body > .container a[href*="/edit"] {
+    width: calc(50% - 0.3rem) !important;
+    max-width: calc(50% - 0.3rem) !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 0.65rem !important;
+    margin-right: 0.5rem !important;
+    font-size: 0.82rem !important;
+    border-radius: 11px !important;
+  }
+
+  body > .container form[action*="_method=DELETE"] {
+    width: calc(50% - 0.3rem) !important;
+    max-width: calc(50% - 0.3rem) !important;
+  }
+
+  body > .container form[action*="_method=DELETE"] button {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 0.65rem !important;
+    font-size: 0.82rem !important;
+    border-radius: 11px !important;
+  }
+}

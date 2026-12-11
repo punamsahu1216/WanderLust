@@ -1,0 +1,1012 @@
+/* =========================================================================
+   SLEEK FROSTED-GLASS SINGLE-LINE CATEGORY BAR (FULLY RESPONSIVE)
+   ========================================================================= */
+
+.category-subnav {
+  position: sticky;
+  top: 4.5rem;
+  width: fit-content;
+  max-width: 96%;
+  margin: 0.75rem auto 0.35rem;
+  padding: 0.32rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.46);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 8px 22px -10px rgba(15, 23, 66, 0.22);
+  z-index: 950;
+  opacity: 1;
+  transform: translateY(0);
+  overflow: hidden;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.category-subnav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 0.3rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.category-subnav-inner::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Individual Category Item (Default State) */
+.filter {
+  flex: 0 0 auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  color: #1e293b;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.2s ease;
+}
+
+.filter i {
+  font-size: 0.98rem;
+  margin-bottom: 0.16rem;
+  color: inherit;
+}
+
+.filter span {
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* Hover Effect — Deep Navy Blue Like Search Button */
+.filter:hover {
+  color: #ffffff;
+  font-weight: 700;
+  background: #162869;
+  border-color: #162869;
+  box-shadow: 0 6px 16px -4px rgba(10, 18, 56, 0.45);
+  transform: translateY(-1px);
+}
+
+.filter:hover span,
+.filter:hover i {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Tap / Active Selected State — Deep Navy Blue + Bold Text */
+.filter:active,
+.filter.active-filter {
+  color: #ffffff;
+  font-weight: 700;
+  background: #132257;
+  border-color: #132257;
+  box-shadow: 0 6px 18px -4px rgba(8, 15, 48, 0.52);
+}
+
+.filter:active span,
+.filter:active i,
+.filter.active-filter span,
+.filter.active-filter i {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Smart Scroll-Reveal Behavior */
+.category-subnav.smart-scroll-nav {
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.category-subnav.smart-scroll-nav.is-stuck {
+  position: fixed;
+  top: 4.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 950;
+  margin: 0;
+}
+
+.category-subnav.smart-scroll-nav.nav-hidden {
+  opacity: 0;
+  transform: translate(-50%, -135%);
+  pointer-events: none;
+}
+
+.category-subnav.scroll-hidden {
+  opacity: 0;
+  transform: translateY(-130%);
+  pointer-events: none;
+}
+
+.category-subnav-spacer {
+  display: none;
+}
+
+.category-subnav-spacer.active {
+  display: block;
+}
+
+/* Dark Mode Capsule + Search-Matched Navy Hover/Active */
+.dark-mode .category-subnav {
+  background: rgba(20, 24, 32, 0.86);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.85);
+}
+
+.dark-mode .filter {
+  color: #d1d5db;
+}
+
+.dark-mode .filter:hover {
+  color: #ffffff;
+  font-weight: 700;
+  background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);
+  border-color: rgba(147, 178, 252, 0.55);
+  box-shadow: 0 6px 18px -4px rgba(30, 58, 138, 0.75);
+}
+
+.dark-mode .filter:active,
+.dark-mode .filter.active-filter {
+  color: #ffffff;
+  font-weight: 700;
+  background: linear-gradient(135deg, #2548ad 0%, #172554 100%);
+  border-color: rgba(191, 219, 254, 0.8);
+  box-shadow: 0 8px 22px -4px rgba(30, 58, 138, 0.9);
+}
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS (LAPTOP, TABLET & MOBILE)
+   ========================================================================= */
+
+/* Small Laptops / Large Tablets (<= 1199px) */
+@media (max-width: 1199.98px) {
+  .category-subnav {
+    max-width: 95%;
+    padding: 0.3rem 0.48rem;
+  }
+
+  .filter {
+    padding: 0.38rem 0.68rem;
+  }
+
+  .filter i {
+    font-size: 0.94rem;
+  }
+
+  .filter span {
+    font-size: 0.72rem;
+  }
+}
+
+/* Tablets (<= 991px) — Smooth Horizontal Swipe */
+@media (max-width: 991.98px) {
+  .category-subnav {
+    width: 94%;
+    max-width: 94%;
+    padding: 0.28rem 0.45rem;
+    border-radius: 999px;
+  }
+
+  .category-subnav-inner {
+    justify-content: flex-start;
+    gap: 0.28rem;
+    padding: 0.05rem 0.15rem;
+    scroll-snap-type: x proximity;
+  }
+
+  .filter {
+    scroll-snap-align: start;
+    padding: 0.36rem 0.65rem;
+  }
+}
+
+/* Mobile Landscape & Portrait (<= 767px) */
+@media (max-width: 767.98px) {
+  .category-subnav,
+  .category-subnav.smart-scroll-nav.is-stuck {
+    top: 4.35rem;
+    width: 94%;
+    max-width: 94%;
+    margin: 0.55rem auto 0.25rem;
+    padding: 0.25rem 0.4rem;
+    border-radius: 28px;
+  }
+
+  .category-subnav-inner {
+    justify-content: flex-start;
+    gap: 0.22rem;
+  }
+
+  .filter {
+    padding: 0.34rem 0.58rem;
+  }
+
+  .filter i {
+    font-size: 0.88rem;
+    margin-bottom: 0.14rem;
+  }
+
+  .filter span {
+    font-size: 0.68rem;
+  }
+
+  /* Avoid sticky hover lift on touch devices */
+  .filter:hover {
+    transform: none;
+  }
+}
+
+/* Small Phones (<= 480px) */
+@media (max-width: 480px) {
+  .category-subnav,
+  .category-subnav.smart-scroll-nav.is-stuck {
+    width: 96%;
+    max-width: 96%;
+    padding: 0.22rem 0.32rem;
+  }
+
+  .filter {
+    padding: 0.3rem 0.5rem;
+  }
+
+  .filter i {
+    font-size: 0.84rem;
+  }
+
+  .filter span {
+    font-size: 0.64rem;
+  }
+}
+/* =========================================================================
+   RESPONSIVE LOGIN & SIGNUP PAGES (DESKTOP, TABLET & MOBILE — THEME UNCHANGED)
+   ========================================================================= */
+
+/* Center the whole Login/Signup row & remove Bootstrap offset squeeze */
+body > .container > .row:has(form[action*="login"]),
+body > .container > .row:has(form[action*="signup"]),
+body > .container > .row:has(.login-form),
+body > .container > .row:has(.signup-form) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  row-gap: 1rem !important;
+}
+
+/* Align "Login on WanderLust" / "SignUp on WanderLust" heading with the card */
+body > .container > .row:has(form[action*="login"]) > h1,
+body > .container > .row:has(form[action*="login"]) > h2,
+body > .container > .row:has(form[action*="login"]) > h3,
+body > .container > .row:has(form[action*="signup"]) > h1,
+body > .container > .row:has(form[action*="signup"]) > h2,
+body > .container > .row:has(form[action*="signup"]) > h3,
+body > .container > .row:has(.login-form) > h1,
+body > .container > .row:has(.signup-form) > h1 {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: 480px !important;
+  margin: 0.5rem auto 0.25rem !important;
+  padding: 0 0.25rem !important;
+  text-align: center !important;
+  font-size: clamp(1.45rem, 4vw, 2rem) !important;
+  line-height: 1.25 !important;
+}
+
+/* Override col-6 offset-3 on Login/Signup card wrapper */
+.login-card,
+.signup-card,
+.auth-card,
+body > .container > .row:has(form[action*="login"]) > div:has(form),
+body > .container > .row:has(form[action*="signup"]) > div:has(form),
+body > .container > .row:has(.login-form) > div:has(form),
+body > .container > .row:has(.signup-form) > div:has(form) {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: 480px !important;
+  margin: 0 auto 1.25rem !important;
+  padding: 2rem 1.85rem !important;
+  box-sizing: border-box !important;
+}
+
+/* Full-width neat inputs & submit button inside Login/Signup */
+form[action*="login"] .form-control,
+form[action*="signup"] .form-control,
+.login-form .form-control,
+.signup-form .form-control {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+form[action*="login"] button[type="submit"],
+form[action*="signup"] button[type="submit"],
+.login-form button[type="submit"],
+.signup-form button[type="submit"] {
+  width: 100% !important;
+}
+
+/* Tablet (<= 767.98px) */
+@media (max-width: 767.98px) {
+  body > .container:has(form[action*="login"]),
+  body > .container:has(form[action*="signup"]) {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    padding-top: 1rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  .login-card,
+  .signup-card,
+  .auth-card,
+  body > .container > .row:has(form[action*="login"]) > div:has(form),
+  body > .container > .row:has(form[action*="signup"]) > div:has(form),
+  body > .container > .row:has(.login-form) > div:has(form),
+  body > .container > .row:has(.signup-form) > div:has(form) {
+    max-width: 100% !important;
+    padding: 1.5rem 1.25rem !important;
+    border-radius: 16px !important;
+  }
+}
+
+/* Small Phones (<= 480px) */
+@media (max-width: 480px) {
+  body > .container > .row:has(form[action*="login"]) > h1,
+  body > .container > .row:has(form[action*="signup"]) > h1 {
+    font-size: 1.35rem !important;
+  }
+
+  .login-card,
+  .signup-card,
+  .auth-card,
+  body > .container > .row:has(form[action*="login"]) > div:has(form),
+  body > .container > .row:has(form[action*="signup"]) > div:has(form),
+  body > .container > .row:has(.login-form) > div:has(form),
+  body > .container > .row:has(.signup-form) > div:has(form) {
+    padding: 1.25rem 1rem !important;
+    border-radius: 14px !important;
+  }
+
+  form[action*="login"] .form-label,
+  form[action*="signup"] .form-label {
+    font-size: 0.88rem !important;
+  }
+
+  form[action*="login"] .form-control,
+  form[action*="signup"] .form-control {
+    padding: 0.65rem 0.85rem !important;
+    font-size: 0.9rem !important;
+  }
+
+  form[action*="login"] button[type="submit"],
+  form[action*="signup"] button[type="submit"] {
+    padding: 0.68rem 1rem !important;
+    font-size: 0.92rem !important;
+  }
+}
+
+/* =========================================================================
+   DYNAMIC CATEGORY HEADING & NAVBAR ACTIVE-STATE CONTROL
+   ========================================================================= */
+
+.listings-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.45rem;
+  margin-bottom: 1.15rem;
+  padding: 0 0.15rem;
+}
+
+.listings-heading {
+  position: relative;
+  display: inline-block;
+  margin: 0 !important;
+  font-size: clamp(1.3rem, 2.1vw, 1.78rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em;
+  color: #0f172a !important;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.listings-heading::after {
+  content: "";
+  display: block;
+  width: 48%;
+  height: 3.5px;
+  margin-top: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1e3a8a 0%, #3b82f6 65%, transparent 100%);
+}
+
+/* Dark Mode Heading */
+body.dark-mode .listings-heading,
+html.dark-mode .listings-heading {
+  color: #f8fafc !important;
+}
+
+body.dark-mode .listings-heading::after,
+html.dark-mode .listings-heading::after {
+  background: linear-gradient(90deg, #60a5fa 0%, #818cf8 65%, transparent 100%);
+}
+
+/* Remove Border & Active Pill from "Explore" when a Category Filter is Active */
+body.category-filtered .navbar .nav-link.active,
+body.category-filtered .navbar .nav-link[href="/listings"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+
+body.category-filtered .navbar .nav-link[href="/listings"]:hover {
+  background: radial-gradient(
+    120% 130% at 50% 0%,
+    rgba(37, 99, 235, 0.52) 0%,
+    rgba(23, 37, 84, 0.88) 65%,
+    rgba(15, 23, 42, 0.95) 100%
+  ) !important;
+  border-color: rgba(59, 130, 246, 0.72) !important;
+}
+
+/* Responsive Adjustments (Tablet & Mobile) */
+@media (max-width: 991.98px) {
+  .listings-section-header {
+    margin-top: 0.35rem;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .listings-section-header {
+    margin-top: 0.25rem;
+    margin-bottom: 0.85rem;
+    padding: 0 0.1rem;
+  }
+
+  .listings-heading {
+    font-size: 1.24rem !important;
+  }
+
+  .listings-heading::after {
+    height: 3px;
+    margin-top: 4px;
+  }
+}
+
+
+.category-subnav-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.category-subnav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+/* Oval / Pill Hover & Active Effect (Not Circle) */
+.category-subnav .filter,
+#filters .filter,
+body.dark-mode .category-subnav .filter,
+body.dark-mode #filters .filter {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.45rem !important;
+  width: auto !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  padding: 0.48rem 1.05rem !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  transition:
+    background 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.2s ease !important;
+}
+
+.category-subnav .filter:hover,
+#filters .filter:hover,
+.category-subnav .filter.active-filter,
+#filters .filter.active-filter,
+body.dark-mode .category-subnav .filter:hover,
+body.dark-mode #filters .filter:hover,
+body.dark-mode .category-subnav .filter.active-filter,
+body.dark-mode #filters .filter.active-filter {
+  border-radius: 999px !important;
+  transform: translateY(-1px);
+}
+/* =========================================================================
+   FULL UNCLIPPED OVAL HOVER & ACTIVE BORDER ON CATEGORY SUBNAV PILLS
+   ========================================================================= */
+
+.category-subnav {
+  overflow: visible !important;
+  padding: 0.35rem 0.55rem !important;
+  border-radius: 999px !important;
+}
+
+.category-subnav-inner {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.45rem !important;
+  padding: 0.4rem 0.6rem !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.category-subnav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.category-subnav .filter,
+#filters .filter,
+body.dark-mode .category-subnav .filter,
+body.dark-mode #filters .filter {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.22rem !important;
+  min-width: 4.5rem !important;
+  width: auto !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  padding: 0.45rem 1.15rem !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.category-subnav .filter:hover,
+#filters .filter:hover,
+.category-subnav .filter.active-filter,
+#filters .filter.active-filter,
+body.dark-mode .category-subnav .filter:hover,
+body.dark-mode #filters .filter:hover,
+body.dark-mode .category-subnav .filter.active-filter,
+body.dark-mode #filters .filter.active-filter {
+  border-radius: 999px !important;
+}
+
+@media (max-width: 575.98px) {
+  .category-subnav {
+    padding: 0.3rem 0.4rem !important;
+  }
+
+  .category-subnav-inner {
+    padding: 0.35rem 0.45rem !important;
+    gap: 0.35rem !important;
+  }
+
+  .category-subnav .filter,
+  #filters .filter {
+    min-width: 3.9rem !important;
+    padding: 0.38rem 0.92rem !important;
+    font-size: 0.8rem;
+  }
+}
+
+/* Remove Border & Active Highlight from "Explore" when "All" or any Category is Selected */
+body.category-filtered .navbar .nav-link[href="/listings"],
+body.category-filtered .navbar .nav-link[href="/listings"].active,
+body.dark-mode.category-filtered .navbar .nav-link[href="/listings"],
+body.dark-mode.category-filtered .navbar .nav-link[href="/listings"].active {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+
+body.category-filtered .navbar .nav-link[href="/listings"]:hover,
+body.dark-mode.category-filtered .navbar .nav-link[href="/listings"]:hover {
+  background: radial-gradient(
+    120% 130% at 50% 0%,
+    rgba(37, 99, 235, 0.52) 0%,
+    rgba(23, 37, 84, 0.88) 65%,
+    rgba(15, 23, 42, 0.95) 100%
+  ) !important;
+  border-color: rgba(59, 130, 246, 0.72) !important;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991.98px) {
+  .category-subnav .filter,
+  #filters .filter {
+    padding: 0.44rem 0.92rem !important;
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .category-subnav .filter,
+  #filters .filter {
+    padding: 0.38rem 0.82rem !important;
+    font-size: 0.82rem;
+    gap: 0.35rem !important;
+  }
+
+  .listings-heading {
+    font-size: 1.24rem !important;
+  }
+}
+/* =========================================================================
+   SLIM & SLEEK CATEGORY SUBNAV BAR (COMPACT HEIGHT + UNCLIPPED OVAL PILLS)
+   ========================================================================= */
+
+.category-subnav {
+  overflow: visible !important;
+  padding: 0.16rem 0.42rem !important;
+  border-radius: 999px !important;
+}
+
+.category-subnav-inner {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.35rem !important;
+  padding: 0.24rem 0.45rem !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.category-subnav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.category-subnav .filter,
+#filters .filter,
+body.dark-mode .category-subnav .filter,
+body.dark-mode #filters .filter {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.12rem !important;
+  min-width: 3.85rem !important;
+  width: auto !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  padding: 0.28rem 0.85rem !important;
+  border-radius: 999px !important;
+  font-size: 0.78rem !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.category-subnav .filter i,
+#filters .filter i {
+  font-size: 0.86rem !important;
+  line-height: 1 !important;
+}
+
+@media (max-width: 575.98px) {
+  .category-subnav {
+    padding: 0.14rem 0.32rem !important;
+  }
+
+  .category-subnav-inner {
+    padding: 0.2rem 0.35rem !important;
+    gap: 0.28rem !important;
+  }
+
+  .category-subnav .filter,
+  #filters .filter {
+    min-width: 3.35rem !important;
+    padding: 0.25rem 0.72rem !important;
+    font-size: 0.74rem !important;
+  }
+
+  .category-subnav .filter i,
+  #filters .filter i {
+    font-size: 0.8rem !important;
+  }
+}
+/* =========================================================================
+   RESPONSIVE SLIM FILTER TEXT & OVAL PILL (NO OVER-BOLD TEXT ON TAP/ACTIVE)
+   ========================================================================= */
+
+.category-subnav .filter,
+#filters .filter,
+body.dark-mode .category-subnav .filter,
+body.dark-mode #filters .filter {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.14rem !important;
+  min-width: 3.7rem !important;
+  padding: 0.28rem 0.85rem !important;
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+  font-size: clamp(0.72rem, 0.85vw, 0.82rem) !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.01em;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.category-subnav .filter span,
+#filters .filter span,
+body.dark-mode .category-subnav .filter span,
+body.dark-mode #filters .filter span {
+  font-weight: 500 !important;
+  font-size: inherit !important;
+  line-height: 1.18 !important;
+}
+
+.category-subnav .filter i,
+#filters .filter i,
+body.dark-mode .category-subnav .filter i,
+body.dark-mode #filters .filter i {
+  font-size: clamp(0.8rem, 0.95vw, 0.92rem) !important;
+  line-height: 1.1 !important;
+}
+
+/* Keep hover & active text clean without heavy bolding */
+.category-subnav .filter:hover,
+#filters .filter:hover,
+.category-subnav .filter:focus-visible,
+#filters .filter:focus-visible,
+.category-subnav .filter.active-filter,
+#filters .filter.active-filter,
+.category-subnav .filter.active,
+#filters .filter.active,
+body.dark-mode .category-subnav .filter:hover,
+body.dark-mode #filters .filter:hover,
+body.dark-mode .category-subnav .filter:focus-visible,
+body.dark-mode #filters .filter:focus-visible,
+body.dark-mode .category-subnav .filter.active-filter,
+body.dark-mode #filters .filter.active-filter,
+body.dark-mode .category-subnav .filter.active,
+body.dark-mode #filters .filter.active {
+  font-weight: 600 !important;
+}
+
+.category-subnav .filter:hover span,
+#filters .filter:hover span,
+.category-subnav .filter.active-filter span,
+#filters .filter.active-filter span,
+.category-subnav .filter.active span,
+#filters .filter.active span,
+body.dark-mode .category-subnav .filter:hover span,
+body.dark-mode #filters .filter:hover span,
+body.dark-mode .category-subnav .filter.active-filter span,
+body.dark-mode #filters .filter.active-filter span,
+body.dark-mode .category-subnav .filter.active span,
+body.dark-mode #filters .filter.active span {
+  font-weight: 600 !important;
+}
+
+/* Tablet Responsiveness (<= 991.98px) */
+@media (max-width: 991.98px) {
+  .category-subnav {
+    padding: 0.16rem 0.36rem !important;
+  }
+
+  .category-subnav .filter,
+  #filters .filter {
+    min-width: 3.4rem !important;
+    padding: 0.26rem 0.76rem !important;
+    font-size: 0.75rem !important;
+  }
+
+  .category-subnav .filter i,
+  #filters .filter i {
+    font-size: 0.82rem !important;
+  }
+}
+
+/* Mobile Responsiveness (<= 575.98px) */
+@media (max-width: 575.98px) {
+  .category-subnav {
+    padding: 0.14rem 0.28rem !important;
+  }
+
+  .category-subnav-inner {
+    gap: 0.24rem !important;
+    padding: 0.18rem 0.3rem !important;
+  }
+
+  .category-subnav .filter,
+  #filters .filter {
+    min-width: 3.05rem !important;
+    padding: 0.22rem 0.64rem !important;
+    font-size: 0.7rem !important;
+    gap: 0.1rem !important;
+  }
+
+  .category-subnav .filter i,
+  #filters .filter i {
+    font-size: 0.76rem !important;
+  }
+}
+
+/* =========================================================================
+   RESPONSIVE NAVBAR LOGO — LIGHT & DARK MODE (NO BORDER / NO BOX)
+   ========================================================================= */
+
+.navbar .brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0;
+  margin-right: 0.75rem;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.navbar .brand-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.navbar .wl-nav-logo-img {
+  height: 36px;
+  width: auto;
+  max-width: 72px;
+  object-fit: contain;
+  display: block;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: height 0.2s ease, max-width 0.2s ease, filter 0.2s ease;
+}
+
+:is(html.dark-mode, body.dark-mode) .navbar .wl-nav-logo-img {
+  filter: drop-shadow(0 2px 8px rgba(37, 99, 235, 0.32));
+}
+
+@media (max-width: 991.98px) {
+  .navbar .brand-mark {
+    gap: 0.38rem;
+    margin-right: 0.45rem;
+  }
+
+  .navbar .wl-nav-logo-img {
+    height: 32px;
+    max-width: 64px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .navbar .brand-mark {
+    gap: 0.32rem;
+    margin-right: 0.25rem;
+  }
+
+  .navbar .wl-nav-logo-img {
+    height: 28px;
+    max-width: 56px;
+  }
+}
+/* =========================================================================
+   RESPONSIVE NAVBAR LOGO — LARGER SIZE | LIGHT MODE NAVY & DARK MODE ORIGINAL
+   ========================================================================= */
+
+.navbar .brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0;
+  margin-right: 0.75rem;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.navbar .brand-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Desktop: Larger Logo + Light Mode Dark Navy Blue */
+.navbar .wl-nav-logo-img {
+  height: 44px;
+  width: auto;
+  max-width: 92px;
+  object-fit: contain;
+  display: block;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter:
+    grayscale(1)
+    brightness(0.32)
+    sepia(1)
+    hue-rotate(192deg)
+    saturate(4.8)
+    contrast(1.35);
+  transition: height 0.2s ease, max-width 0.2s ease, filter 0.22s ease;
+}
+
+/* Dark Mode: Original crisp blue + white logo */
+:is(html.dark-mode, body.dark-mode) .navbar .wl-nav-logo-img {
+  filter:
+    brightness(1.04)
+    contrast(1.06)
+    drop-shadow(0 2px 8px rgba(37, 99, 235, 0.35));
+}
+
+/* Tablet (<= 991px) */
+@media (max-width: 991.98px) {
+  .navbar .brand-mark {
+    gap: 0.38rem;
+    margin-right: 0.45rem;
+  }
+
+  .navbar .wl-nav-logo-img {
+    height: 38px;
+    max-width: 78px;
+  }
+}
+
+/* Mobile (<= 575px) */
+@media (max-width: 575.98px) {
+  .navbar .brand-mark {
+    gap: 0.32rem;
+    margin-right: 0.25rem;
+  }
+
+  .navbar .wl-nav-logo-img {
+    height: 34px;
+    max-width: 68px;
+  }
+}

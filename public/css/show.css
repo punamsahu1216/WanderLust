@@ -1,0 +1,1083 @@
+/* ==========================================================================
+   SHOW PAGE & STARABILITY REVIEWS — FLUSH PIC, GLASS META & ABOUT CARD
+   ========================================================================== */
+
+/* Main Show Row Container */
+body > .container > .row.mt-3:has(.show-card) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  --bs-gutter-x: 0.85rem;
+  --bs-gutter-y: 0.65rem;
+  margin-top: 0.45rem !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+body > .container > .row.mt-3:has(.show-card) > .show-title-wrap,
+body > .container > .row.mt-3:has(.show-card) > .col-8.offset-3:first-child,
+body > .container > .row.mt-3:has(.show-card) > .show-card,
+body > .container > .row.mt-3:has(.show-card) > .show-meta-box,
+body > .container > .row.mt-3:has(.show-card) > .btns,
+body > .container > .row.mt-3:has(.show-card) > .show-about-section,
+body > .container > .row.mt-3:has(.show-card) > .col-8.offset-3:last-child {
+  width: 100% !important;
+  max-width: 740px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+/* Search ke neeche & title ke aas-paas compact space */
+.show-title-wrap,
+body > .container > .row.mt-3:has(.show-card) > .col-8.offset-3:first-child {
+  margin-top: 0.25rem !important;
+  margin-bottom: 0.35rem !important;
+  padding-top: 0.1rem !important;
+  padding-bottom: 0.1rem !important;
+}
+
+.show-listing-title,
+body > .container > .row.mt-3:has(.show-card) > .col-8.offset-3:first-child h3 {
+  margin: 0 !important;
+  padding: 0.1rem 0 !important;
+  font-size: clamp(1.4rem, 3.6vw, 2rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.28 !important;
+  letter-spacing: -0.02em;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.show-listing-title:hover {
+  transform: translateX(3px);
+}
+
+/* Pic Card — Flush Fit (No Bottom Extra Border/Gap) + Hover */
+body > .container > .row.mt-3:has(.show-card) > .show-card {
+  position: relative;
+  border: 1.5px solid rgba(30, 58, 138, 0.32) !important;
+  border-radius: 20px !important;
+  background: transparent !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  line-height: 0 !important;
+  box-shadow:
+    0 14px 32px rgba(15, 23, 42, 0.14),
+    0 4px 14px rgba(30, 58, 138, 0.12) !important;
+  transition:
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.32s ease !important;
+}
+
+body > .container > .row.mt-3:has(.show-card) > .show-card:hover {
+  transform: translateY(-5px) scale(1.005) !important;
+  border-color: rgba(37, 99, 235, 0.72) !important;
+  box-shadow:
+    0 22px 44px rgba(15, 23, 42, 0.22),
+    0 10px 26px rgba(37, 99, 235, 0.22),
+    0 0 0 3px rgba(59, 130, 246, 0.16) !important;
+}
+
+.show-img-frame {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 410px;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block;
+  overflow: hidden;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-sizing: border-box;
+}
+
+body > .container > .row.mt-3:has(.show-card) > .show-card .show-img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.35s ease !important;
+}
+
+body > .container > .row.mt-3:has(.show-card) > .show-card:hover .show-img {
+  transform: scale(1.03) !important;
+  filter: brightness(1.03) saturate(1.06);
+}
+
+/* Owner, Price & Location Box — Light Mode Glassmorphism (Default) */
+.show-meta-box {
+  padding-top: 0.1rem;
+  padding-bottom: 0.1rem;
+}
+
+.show-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem 1.15rem;
+  padding: 1.1rem 1.35rem;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    rgba(239, 246, 255, 0.82) 0%,
+    rgba(219, 234, 254, 0.66) 100%
+  );
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  color: #172554;
+  border: 1.5px solid rgba(30, 58, 138, 0.24);
+  box-shadow:
+    0 12px 26px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  transition:
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.32s ease,
+    background 0.3s ease;
+  box-sizing: border-box;
+}
+
+.show-meta-grid:hover {
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.52);
+  background: linear-gradient(
+    135deg,
+    rgba(239, 246, 255, 0.92) 0%,
+    rgba(191, 219, 254, 0.78) 100%
+  );
+  box-shadow:
+    0 18px 34px rgba(15, 23, 42, 0.14),
+    0 6px 18px rgba(37, 99, 235, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+.show-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+  min-width: 0;
+  padding: 0.4rem 0.55rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.42);
+  transition: background-color 0.22s ease, transform 0.22s ease;
+}
+
+.show-meta-item:hover {
+  background: rgba(255, 255, 255, 0.72);
+  transform: translateY(-1.5px);
+}
+
+.show-meta-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1e3a8a;
+}
+
+.show-meta-value {
+  font-size: clamp(0.92rem, 1.8vw, 1.04rem);
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Edit & Delete Action Buttons Row + Compact Gap Below */
+body > .container > .row.mt-3:has(.show-card) > .btns {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  margin-top: 0.1rem !important;
+  margin-bottom: 0.1rem !important;
+}
+
+body > .container > .row.mt-3:has(.show-card) > .btns .edit-btn {
+  margin-left: 0 !important;
+  width: auto !important;
+  min-width: 115px;
+}
+
+body > .container > .row.mt-3:has(.show-card) > .btns .btn {
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  transition:
+    transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.24s ease,
+    border-color 0.24s ease,
+    filter 0.24s ease !important;
+}
+
+body > .container > .row.mt-3:has(.show-card) > .btns .btn:hover {
+  transform: translateY(-2.5px) scale(1.02) !important;
+  box-shadow:
+    0 10px 22px rgba(15, 23, 42, 0.22),
+    0 4px 12px rgba(37, 99, 235, 0.25) !important;
+  filter: brightness(1.06);
+}
+
+/* About the Place Card — Light Mode Glassmorphism + Hover */
+.show-about-section {
+  margin-top: 0 !important;
+}
+
+.show-about-card {
+  width: 100%;
+  border: 1.5px solid rgba(30, 58, 138, 0.22) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(239, 246, 255, 0.68) 100%
+  ) !important;
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  padding: 1.25rem 1.45rem !important;
+  box-shadow:
+    0 12px 26px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78) !important;
+  transition:
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.32s ease,
+    background 0.3s ease;
+  box-sizing: border-box;
+}
+
+.show-about-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.5) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(219, 234, 254, 0.76) 100%
+  ) !important;
+  box-shadow:
+    0 18px 34px rgba(15, 23, 42, 0.13),
+    0 6px 18px rgba(37, 99, 235, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+.show-about-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(30, 58, 138, 0.15);
+}
+
+.show-about-title {
+  margin: 0 !important;
+  font-size: 1.15rem !important;
+  color: var(--navy-deep, #172554);
+}
+
+.show-category-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  background: rgba(30, 58, 138, 0.12);
+  border: 1px solid rgba(30, 58, 138, 0.25);
+  color: var(--navy-primary, #1e3a8a);
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.show-category-badge:hover {
+  transform: translateY(-1px);
+  background: rgba(30, 58, 138, 0.2);
+  border-color: rgba(37, 99, 235, 0.5);
+}
+
+.show-description-text {
+  margin: 0 !important;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--text-secondary, #334155);
+  white-space: pre-line;
+}
+
+/* Leave a Review Form Card — Glassmorphism + Hover */
+body > .container > .row.mt-3:has(.show-card) form[action*="/reviews"] {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(239, 246, 255, 0.68) 100%
+  ) !important;
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1.5px solid rgba(30, 58, 138, 0.22) !important;
+  border-radius: 20px !important;
+  padding: 1.45rem 1.65rem !important;
+  box-shadow:
+    0 12px 30px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78) !important;
+  transition:
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.32s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+  box-sizing: border-box;
+}
+
+body > .container > .row.mt-3:has(.show-card) form[action*="/reviews"]:hover {
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.48) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(219, 234, 254, 0.76) 100%
+  ) !important;
+  box-shadow:
+    0 18px 36px rgba(15, 23, 42, 0.13),
+    0 8px 18px rgba(37, 99, 235, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+body > .container > .row.mt-3:has(.show-card) form[action*="/reviews"] textarea.form-control {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(30, 58, 138, 0.22);
+  border-radius: 12px;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+body > .container > .row.mt-3:has(.show-card) form[action*="/reviews"] textarea.form-control:focus {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(37, 99, 235, 0.55);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+body > .container > .row.mt-3:has(.show-card) form[action*="/reviews"] button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+}
+
+body > .container > .row.mt-3:has(.show-card) fieldset.starability-slot legend {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.45rem;
+}
+
+/* All Reviews Cards Grid — Glassmorphism + Hover */
+body > .container > .row.mt-3:has(.show-card) .row:has(.card.mb-3) {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: stretch !important;
+  gap: 1rem !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-top: 0.5rem;
+}
+
+body > .container > .row.mt-3:has(.show-card) .row > .card.mb-3 {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  flex: 1 1 calc(50% - 0.5rem) !important;
+  max-width: calc(50% - 0.5rem) !important;
+  margin: 0 !important;
+  border: 1.5px solid rgba(30, 58, 138, 0.2) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(239, 246, 255, 0.66) 100%
+  ) !important;
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  box-shadow:
+    0 10px 24px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    background 0.3s ease !important;
+}
+
+body > .container > .row.mt-3:has(.show-card) .row > .card.mb-3:hover {
+  transform: translateY(-4px) !important;
+  border-color: rgba(37, 99, 235, 0.52) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(219, 234, 254, 0.76) 100%
+  ) !important;
+  box-shadow:
+    0 16px 32px rgba(15, 23, 42, 0.14),
+    0 6px 16px rgba(37, 99, 235, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+body > .container > .row.mt-3:has(.show-card) .row > .card.mb-3 > form button:hover {
+  transform: translateY(-1.5px);
+}
+
+body > .container > .row.mt-3:has(.show-card) .row > .card.mb-3 .card-body {
+  background: transparent !important;
+  padding: 1.1rem 1.25rem 0.65rem !important;
+}
+
+body > .container > .row.mt-3:has(.show-card) .row > .card.mb-3 .card-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--navy-deep);
+  margin-bottom: 0.4rem;
+}
+
+body > .container > .row.mt-3:has(.show-card) .row > .card.mb-3 .starability-result {
+  transform: scale(0.66) !important;
+  transform-origin: left center !important;
+  margin-top: 0.1rem !important;
+  margin-bottom: 0.35rem !important;
+}
+
+body > .container > .row.mt-3:has(.show-card) .row > .card.mb-3 > form {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 1.25rem 1.1rem !important;
+  margin: 0 !important;
+}
+
+/* Responsive Map Section + Hover */
+body > .container > .row.mt-3:has(.show-card) .mt-3:has(#map) {
+  width: 100% !important;
+}
+
+body > .container > .row.mt-3:has(.show-card) .mt-3:has(#map) h3 {
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+}
+
+body > .container > .row.mt-3:has(.show-card) #map {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 300px !important;
+  border-radius: 18px !important;
+  border: 1.5px solid rgba(30, 58, 138, 0.25) !important;
+  overflow: hidden;
+  box-sizing: border-box;
+  box-shadow:
+    0 12px 28px rgba(15, 23, 42, 0.08),
+    0 4px 12px rgba(30, 58, 138, 0.08) !important;
+  transition:
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
+    box-shadow 0.32s ease;
+}
+
+body > .container > .row.mt-3:has(.show-card) #map:hover {
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.6) !important;
+  box-shadow:
+    0 18px 36px rgba(15, 23, 42, 0.15),
+    0 8px 20px rgba(37, 99, 235, 0.18) !important;
+}
+
+body > .container > .row.mt-3:has(.show-card) #map canvas,
+body > .container > .row.mt-3:has(.show-card) #map .mapboxgl-map {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Dark Mode Overrides (Supports both .dark-mode and body.dark-mode) */
+.dark-mode body > .container > .row.mt-3:has(.show-card) > .show-card,
+body.dark-mode .show-card,
+.dark-mode .show-img-frame,
+body.dark-mode .show-img-frame {
+  background: transparent !important;
+}
+
+.dark-mode body > .container > .row.mt-3:has(.show-card) > .show-card,
+body.dark-mode .show-card {
+  border-color: rgba(147, 197, 253, 0.32) !important;
+  box-shadow: 0 14px 32px rgba(2, 6, 23, 0.65) !important;
+}
+
+.dark-mode body > .container > .row.mt-3:has(.show-card) > .show-card:hover,
+body.dark-mode .show-card:hover {
+  border-color: rgba(96, 165, 250, 0.78) !important;
+  box-shadow:
+    0 26px 50px rgba(5, 8, 20, 0.85),
+    0 12px 30px rgba(23, 37, 84, 0.62),
+    0 0 0 3px rgba(96, 165, 250, 0.22) !important;
+}
+
+.dark-mode .show-meta-grid,
+body.dark-mode .show-meta-grid {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.68) 0%,
+    rgba(30, 58, 138, 0.44) 100%
+  );
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  color: #f8fafc;
+  border-color: rgba(147, 197, 253, 0.28);
+  box-shadow:
+    0 14px 32px rgba(2, 6, 23, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.dark-mode .show-meta-grid:hover,
+body.dark-mode .show-meta-grid:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.78) 0%,
+    rgba(37, 99, 235, 0.52) 100%
+  );
+  border-color: rgba(147, 197, 253, 0.62);
+}
+
+.dark-mode .show-meta-item,
+body.dark-mode .show-meta-item {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.dark-mode .show-meta-item:hover,
+body.dark-mode .show-meta-item:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.dark-mode .show-meta-label,
+body.dark-mode .show-meta-label {
+  color: #cbd5e1;
+}
+
+.dark-mode .show-meta-value,
+body.dark-mode .show-meta-value {
+  color: #ffffff;
+}
+
+.dark-mode body > .container > .row.mt-3:has(.show-card) .show-about-card,
+body.dark-mode .show-about-card,
+.dark-mode body > .container > .row.mt-3:has(.show-card) form[action*="/reviews"],
+body.dark-mode body > .container > .row.mt-3:has(.show-card) form[action*="/reviews"],
+.dark-mode body > .container > .row.mt-3:has(.show-card) .row > .card.mb-3,
+body.dark-mode body > .container > .row.mt-3:has(.show-card) .row > .card.mb-3 {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.68) 0%,
+    rgba(23, 37, 84, 0.46) 100%
+  ) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-color: rgba(147, 197, 253, 0.26) !important;
+  box-shadow:
+    0 14px 32px rgba(2, 6, 23, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+.dark-mode body > .container > .row.mt-3:has(.show-card) .show-about-card:hover,
+body.dark-mode .show-about-card:hover,
+.dark-mode body > .container > .row.mt-3:has(.show-card) form[action*="/reviews"]:hover,
+body.dark-mode body > .container > .row.mt-3:has(.show-card) form[action*="/reviews"]:hover,
+.dark-mode body > .container > .row.mt-3:has(.show-card) .row > .card.mb-3:hover,
+body.dark-mode body > .container > .row.mt-3:has(.show-card) .row > .card.mb-3:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.78) 0%,
+    rgba(30, 58, 138, 0.54) 100%
+  ) !important;
+  border-color: rgba(147, 197, 253, 0.58) !important;
+}
+
+.dark-mode body > .container > .row.mt-3:has(.show-card) form[action*="/reviews"] textarea.form-control,
+body.dark-mode body > .container > .row.mt-3:has(.show-card) form[action*="/reviews"] textarea.form-control {
+  background: rgba(15, 23, 42, 0.55);
+  color: #f8fafc;
+  border-color: rgba(147, 197, 253, 0.24);
+}
+
+.dark-mode body > .container > .row.mt-3:has(.show-card) form[action*="/reviews"] textarea.form-control:focus,
+body.dark-mode body > .container > .row.mt-3:has(.show-card) form[action*="/reviews"] textarea.form-control:focus {
+  background: rgba(15, 23, 42, 0.75);
+  border-color: rgba(96, 165, 250, 0.6);
+}
+
+.dark-mode .show-about-title {
+  color: #f8fafc !important;
+}
+
+.dark-mode .show-about-header {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.dark-mode .show-category-badge {
+  background: rgba(30, 58, 138, 0.35);
+  border-color: rgba(147, 197, 253, 0.32);
+  color: #e2e8f0;
+}
+
+.dark-mode .show-description-text {
+  color: #cbd5e1 !important;
+}
+
+.dark-mode body > .container > .row.mt-3:has(.show-card) #map,
+body.dark-mode body > .container > .row.mt-3:has(.show-card) #map {
+  border-color: rgba(147, 197, 253, 0.28) !important;
+  box-shadow: 0 14px 32px rgba(2, 6, 23, 0.68) !important;
+}
+
+/* Tablet & Mobile Responsiveness */
+@media (max-width: 991.98px) {
+  body > .container > .row.mt-3:has(.show-card) > .show-title-wrap,
+  body > .container > .row.mt-3:has(.show-card) > .col-8.offset-3:first-child,
+  body > .container > .row.mt-3:has(.show-card) > .show-card,
+  body > .container > .row.mt-3:has(.show-card) > .show-meta-box,
+  body > .container > .row.mt-3:has(.show-card) > .btns,
+  body > .container > .row.mt-3:has(.show-card) > .show-about-section,
+  body > .container > .row.mt-3:has(.show-card) > .col-8.offset-3:last-child {
+    max-width: 100% !important;
+  }
+
+  .show-img-frame {
+    height: 340px;
+  }
+
+  body > .container > .row.mt-3:has(.show-card) #map {
+    height: 260px !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  body > .container > .row.mt-3:has(.show-card) {
+    --bs-gutter-y: 0.5rem;
+    margin-top: 0.3rem !important;
+  }
+
+  body > .container > .row.mt-3:has(.show-card) > .show-title-wrap,
+  body > .container > .row.mt-3:has(.show-card) > .col-8.offset-3:first-child,
+  body > .container > .row.mt-3:has(.show-card) > .show-card,
+  body > .container > .row.mt-3:has(.show-card) > .show-meta-box,
+  body > .container > .row.mt-3:has(.show-card) > .btns,
+  body > .container > .row.mt-3:has(.show-card) > .show-about-section,
+  body > .container > .row.mt-3:has(.show-card) > .col-8.offset-3:last-child {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .show-title-wrap,
+  body > .container > .row.mt-3:has(.show-card) > .col-8.offset-3:first-child {
+    margin-top: 0.15rem !important;
+    margin-bottom: 0.25rem !important;
+  }
+
+  .show-img-frame {
+    height: 255px;
+  }
+
+  .show-meta-grid {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+    padding: 0.95rem 1.05rem;
+    border-radius: 15px;
+  }
+
+  .show-meta-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.45rem 0.55rem;
+    border-bottom: 1px solid rgba(30, 58, 138, 0.14);
+  }
+
+  .dark-mode .show-meta-item,
+  body.dark-mode .show-meta-item {
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .show-meta-item:last-child {
+    border-bottom: none;
+  }
+
+  .show-meta-value {
+    text-align: right;
+  }
+
+  .show-about-card {
+    padding: 1.1rem 1.05rem !important;
+    border-radius: 16px !important;
+  }
+
+  body > .container > .row.mt-3:has(.show-card) form[action*="/reviews"] {
+    padding: 1.2rem 1rem !important;
+    border-radius: 16px !important;
+  }
+
+  body > .container > .row.mt-3:has(.show-card) .row > .card.mb-3 {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    border-radius: 16px !important;
+  }
+
+  body > .container > .row.mt-3:has(.show-card) > .btns .btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  body > .container > .row.mt-3:has(.show-card) #map {
+    height: 225px !important;
+    border-radius: 15px !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .show-listing-title,
+  body > .container > .row.mt-3:has(.show-card) > .col-8.offset-3:first-child h3 {
+    font-size: 1.3rem !important;
+  }
+
+  .show-img-frame {
+    height: 225px;
+  }
+
+  .show-meta-label {
+    font-size: 0.7rem;
+  }
+
+  .show-meta-value {
+    font-size: 0.88rem;
+  }
+
+  body > .container > .row.mt-3:has(.show-card) .row > .card.mb-3 .starability-result {
+    transform: scale(0.6) !important;
+  }
+
+  body > .container > .row.mt-3:has(.show-card) #map {
+    height: 195px !important;
+    border-radius: 14px !important;
+  }
+}
+/* ==========================================================================
+   ALL REVIEWS RESPONSIVENESS & REMOVE EXTRA BORDER AROUND / BELOW DELETE
+   ========================================================================== */
+
+body > .container > .row.mt-3:has(.show-card) .row:has(.card.mb-3) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0.9rem !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-top: 0.4rem !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+body > .container > .row.mt-3:has(.show-card) .row:has(.card.mb-3) > h4,
+body > .container > .row.mt-3:has(.show-card) .row:has(.card.mb-3) > h3 {
+  grid-column: 1 / -1 !important;
+  margin: 0 0 0.25rem 0 !important;
+}
+
+body > .container > .row.mt-3:has(.show-card) .row:has(.card.mb-3) > .card.mb-3 {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: none !important;
+  margin: 0 !important;
+  padding: 1rem 1.15rem !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+body > .container > .row.mt-3:has(.show-card) .row:has(.card.mb-3) > .card.mb-3 .card-body {
+  padding: 0 0 0.75rem 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+body > .container > .row.mt-3:has(.show-card) .row:has(.card.mb-3) > .card.mb-3 .card-text {
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  margin-bottom: 0.35rem !important;
+}
+
+/* Delete form & button ke aas-paas/neeche ka extra border/box/pill hatayein */
+body > .container > .row.mt-3:has(.show-card) .row:has(.card.mb-3) > .card.mb-3 > form,
+body > .container > .row.mt-3:has(.show-card) .row:has(.card.mb-3) > .card.mb-3 form[action*="/reviews"] {
+  display: flex !important;
+  align-items: center !important;
+  width: auto !important;
+  max-width: 100% !important;
+  min-height: 0 !important;
+  margin: 0.25rem 0 0 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+body > .container > .row.mt-3:has(.show-card) .row:has(.card.mb-3) > .card.mb-3 > form::before,
+body > .container > .row.mt-3:has(.show-card) .row:has(.card.mb-3) > .card.mb-3 > form::after {
+  display: none !important;
+  content: none !important;
+}
+
+body > .container > .row.mt-3:has(.show-card) .row:has(.card.mb-3) > .card.mb-3 > form button,
+body > .container > .row.mt-3:has(.show-card) .row:has(.card.mb-3) > .card.mb-3 > form .btn {
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0.36rem 0.9rem !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+/* Tablet & Mobile Responsiveness */
+@media (max-width: 767.98px) {
+  body > .container > .row.mt-3:has(.show-card) .row:has(.card.mb-3) {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+
+  body > .container > .row.mt-3:has(.show-card) .row:has(.card.mb-3) > .card.mb-3 {
+    padding: 0.9rem 1rem !important;
+    border-radius: 15px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  body > .container > .row.mt-3:has(.show-card) .row:has(.card.mb-3) > .card.mb-3 {
+    padding: 0.8rem 0.85rem !important;
+  }
+
+  body > .container > .row.mt-3:has(.show-card) .row:has(.card.mb-3) > .card.mb-3 .card-title {
+    font-size: 0.92rem !important;
+  }
+
+  body > .container > .row.mt-3:has(.show-card) .row:has(.card.mb-3) > .card.mb-3 .card-text {
+    font-size: 0.88rem !important;
+  }
+}
+/* Empty review state ("No review") — Glassmorphic & Responsive */
+body > .container > .row.mt-3:has(.show-card) .row:has(.show-empty-review) {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.55rem !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-top: 0.4rem !important;
+  width: 100% !important;
+}
+
+.show-empty-review {
+  width: 100%;
+  padding: 0.95rem 1.2rem;
+  border-radius: 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary, #334155);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(239, 246, 255, 0.66) 100%
+  );
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1.5px solid rgba(30, 58, 138, 0.2);
+  box-shadow:
+    0 10px 24px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  box-sizing: border-box;
+}
+
+.dark-mode .show-empty-review,
+body.dark-mode .show-empty-review {
+  color: #cbd5e1;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.68) 0%,
+    rgba(23, 37, 84, 0.46) 100%
+  );
+  border-color: rgba(147, 197, 253, 0.26);
+  box-shadow:
+    0 14px 32px rgba(2, 6, 23, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+/* Price /night unit styling */
+.show-price-unit {
+  font-size: 0.82em;
+  font-weight: 500;
+  opacity: 0.82;
+}
+
+/* =========================================================================
+   RESPONSIVE "CREATE A NEW LISTING" PAGE (DESKTOP + TABLET + MOBILE)
+   ========================================================================= */
+
+/* Center & constrain the New Listing row and column */
+body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) > .col-8.offset-2 {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: 740px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0.25rem !important;
+  padding-right: 0.25rem !important;
+}
+
+/* Heading spacing & fluid size */
+body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) h3 {
+  margin-top: 0.25rem !important;
+  margin-bottom: 1.1rem !important;
+  font-size: clamp(1.35rem, 3.6vw, 1.85rem) !important;
+  line-height: 1.25 !important;
+}
+
+/* Main New Listing Form Card */
+body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) form {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  border-radius: 22px !important;
+  padding: 2rem 2.2rem !important;
+}
+
+/* Price + Country side-by-side row on desktop/tablet */
+body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) form > .row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+  --bs-gutter-x: 1rem;
+  --bs-gutter-y: 0.25rem;
+  margin-left: calc(-0.5 * var(--bs-gutter-x)) !important;
+  margin-right: calc(-0.5 * var(--bs-gutter-x)) !important;
+}
+
+body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) form > .row > [class*="col-"] {
+  min-width: 0 !important;
+  padding-left: calc(0.5 * var(--bs-gutter-x)) !important;
+  padding-right: calc(0.5 * var(--bs-gutter-x)) !important;
+}
+
+body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) .form-control,
+body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) .form-select {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* File input responsive styling */
+body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) input#image[type="file"].form-control {
+  padding: 0.54rem 0.85rem !important;
+  border-radius: 12px !important;
+  font-size: 0.9rem !important;
+  cursor: pointer;
+}
+
+body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) input#image[type="file"]::file-selector-button {
+  margin-right: 0.85rem;
+  padding: 0.42rem 0.95rem;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #172554 0%, #1e3a8a 100%);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+/* Submit button */
+body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) button.add-btn {
+  margin-top: 0.85rem !important;
+  padding: 0.72rem 2.1rem !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+}
+
+/* Tablet & Mobile (<= 767.98px) */
+@media (max-width: 767.98px) {
+  body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) > .col-8.offset-2 {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) form {
+    padding: 1.35rem 1.1rem !important;
+    border-radius: 16px !important;
+  }
+
+  /* Stack Price and Country cleanly */
+  body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) form > .row > [class*="col-"] {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) button.add-btn {
+    width: 100% !important;
+  }
+}
+
+/* Small Phones (<= 480px) */
+@media (max-width: 480px) {
+  body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) form {
+    padding: 1.15rem 0.95rem !important;
+    border-radius: 14px !important;
+  }
+
+  body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) .form-label {
+    font-size: 0.88rem !important;
+  }
+
+  body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) .form-control,
+  body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) .form-select {
+    font-size: 0.9rem !important;
+    padding: 0.58rem 0.85rem !important;
+  }
+
+  body > .container > .row.mt-3:has(form[action="/listings"][method="POST"]) input#image[type="file"]::file-selector-button {
+    padding: 0.36rem 0.72rem;
+    font-size: 0.78rem;
+    margin-right: 0.6rem;
+  }
+}

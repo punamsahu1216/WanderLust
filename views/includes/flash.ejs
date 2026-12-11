@@ -1,0 +1,29 @@
+<% if (success && success.length) { %>
+  <div class="alert alert-success alert-dismissible fade show wl-flash-alert" role="alert">
+    <span class="wl-flash-badge" aria-hidden="true">
+      <i class="fa-solid fa-check"></i>
+    </span>
+    <span class="wl-flash-text"><%= success %></span>
+    <button
+      type="button"
+      class="btn-close wl-flash-close"
+      data-bs-dismiss="alert"
+      aria-label="Close"
+    ></button>
+  </div>
+<% } %>
+
+<% if (error && error.length) { %>
+  <div class="alert alert-danger alert-dismissible fade show wl-flash-alert" role="alert">
+    <span class="wl-flash-badge" aria-hidden="true">
+      <i class="fa-solid fa-xmark"></i>
+    </span>
+    <span class="wl-flash-text"><%= error %></span>
+    <button
+      type="button"
+      class="btn-close wl-flash-close"
+      data-bs-dismiss="alert"
+      aria-label="Close"
+    ></button>
+  </div>
+<% } %>

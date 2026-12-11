@@ -1,0 +1,99 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="auth-page-wrap">
+  <div class="auth-card login-card">
+    <div class="auth-brand-row">
+      <span class="auth-brand-mark-wrap">
+        <img
+          src="/images/wl-logo.png"
+          alt="WanderLust Logo"
+          class="auth-brand-mark"
+          onerror="this.style.display='none';"
+        />
+      </span>
+    </div>
+
+    <h1 class="auth-title">Welcome back</h1>
+    <p class="auth-subtitle">Log in to view your bookings and stays on WanderLust.</p>
+
+    <form
+      action="/login"
+      method="POST"
+      class="needs-validation login-form auth-form"
+      novalidate
+    >
+      <!-- Username -->
+      <div class="wl-field-group">
+        <label for="username" class="form-label">Username</label>
+        <div class="wl-field-box">
+          <span class="wl-field-symbol" aria-hidden="true">
+            <i class="fa-regular fa-user"></i>
+          </span>
+          <input
+            name="username"
+            id="username"
+            type="text"
+            class="form-control wl-field-input"
+            placeholder="e.g. sidharth_kapoor"
+            autocomplete="username"
+            required
+          />
+        </div>
+        <div class="invalid-feedback">Enter your username.</div>
+      </div>
+
+      <!-- Password -->
+      <div class="wl-field-group">
+        <div class="password-label-row">
+          <label for="loginPassword" class="form-label mb-0">Password</label>
+          <a href="/forgot" class="wl-forgot-link">Forgot password?</a>
+        </div>
+        <div class="wl-field-box wl-has-toggle">
+          <span class="wl-field-symbol" aria-hidden="true">
+            <i class="fa-solid fa-lock"></i>
+          </span>
+          <input
+            name="password"
+            id="loginPassword"
+            type="password"
+            class="form-control wl-field-input"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+          <button
+            type="button"
+            class="password-toggle-btn"
+            data-target="loginPassword"
+            aria-label="Show password"
+          >
+            <i class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+        <div class="invalid-feedback">Enter your password.</div>
+      </div>
+
+      <button type="submit" class="btn auth-submit-btn">Log in</button>
+    </form>
+
+    <div class="auth-footer">
+      <span>Don't have an account?</span>
+      <a href="/signup" class="auth-switch-link">Sign up</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll(".password-toggle-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const input = document.getElementById(btn.dataset.target);
+      if (!input) return;
+      const isHidden = input.type === "password";
+      input.type = isHidden ? "text" : "password";
+      btn.innerHTML = isHidden
+        ? '<i class="fa-regular fa-eye-slash"></i>'
+        : '<i class="fa-regular fa-eye"></i>';
+      btn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+    });
+  });
+</script>

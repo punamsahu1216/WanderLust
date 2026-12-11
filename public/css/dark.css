@@ -1,0 +1,809 @@
+/* =========================================================================
+   WANDERLUST — TRUE SLEEK DARK MODE & RESPONSIVE TOP-NAVBAR LAYOUT
+   Scroll-Safe, High-Contrast, Top-Right Theme Toggle
+   ========================================================================= */
+
+:root {
+  --dm-bg: #0b0d10;
+  --dm-bg-grad: radial-gradient(circle at 20% 0%, #171b22 0%, #0d1015 48%, #07090c 100%);
+  --dm-surface: rgba(22, 26, 34, 0.86);
+  --dm-surface-elevated: rgba(30, 35, 46, 0.95);
+  --dm-input-bg: rgba(15, 18, 24, 0.95);
+  --dm-border: rgba(255, 255, 255, 0.12);
+  --dm-border-hover: rgba(255, 255, 255, 0.28);
+  --dm-border-active: rgba(255, 255, 255, 0.55);
+  --dm-text: #f3f4f6;
+  --dm-text-muted: #9ca3af;
+  --dm-btn-bg: #232834;
+  --dm-btn-hover: #32394a;
+  --dm-btn-active: #3f475c;
+  --dm-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.85);
+}
+
+/* 1. SCROLL-SAFE BASE */
+html.dark-mode {
+  background-color: var(--dm-bg) !important;
+  height: auto !important;
+  overflow-y: auto !important;
+  overflow-x: clip !important;
+}
+
+body.dark-mode {
+  background: var(--dm-bg-grad) fixed !important;
+  color: var(--dm-text) !important;
+  height: auto !important;
+  min-height: 100vh;
+  overflow: visible !important;
+}
+
+/* 2. NAVBAR & STATIC BRAND */
+body.dark-mode .navbar,
+body.dark-mode .navbar.sticky-top {
+  background: rgba(16, 19, 25, 0.88) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  border-bottom: 1px solid var(--dm-border) !important;
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Completely Disable Hover, Active, Focus & Tap Effects on "WanderLust" Brand */
+.navbar-brand,
+.navbar-brand:hover,
+.navbar-brand:focus,
+.navbar-brand:focus-visible,
+.navbar-brand:active,
+.brand-mark,
+.brand-mark:hover,
+.brand-mark:focus,
+.brand-mark:focus-visible,
+.brand-mark:active,
+body.dark-mode .navbar-brand,
+body.dark-mode .navbar-brand:hover,
+body.dark-mode .navbar-brand:focus,
+body.dark-mode .navbar-brand:focus-visible,
+body.dark-mode .navbar-brand:active,
+body.dark-mode .brand-mark,
+body.dark-mode .brand-mark:hover,
+body.dark-mode .brand-mark:focus,
+body.dark-mode .brand-mark:focus-visible,
+body.dark-mode .brand-mark:active {
+  pointer-events: none !important;
+  cursor: default !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+  user-select: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+body.dark-mode .brand-wordmark,
+body.dark-mode .navbar-brand:hover .brand-wordmark,
+body.dark-mode .navbar-brand:active .brand-wordmark {
+  color: #e5e7eb !important;
+}
+
+body.dark-mode .wl-mark-dark,
+body.dark-mode .navbar-brand:hover .wl-mark-dark,
+body.dark-mode .navbar-brand:active .wl-mark-dark {
+  fill: #f3f4f6 !important;
+}
+
+/* Navbar Links — Royal Blue Hover & Active Matching Search Button */
+body.dark-mode .navbar .nav-link {
+  color: #e5e7eb !important;
+  transition: all 0.2s ease !important;
+}
+
+body.dark-mode .navbar .nav-link:hover,
+body.dark-mode .navbar .nav-link:focus-visible,
+body.dark-mode .navbar .nav-link.active,
+body.dark-mode .navbar .nav-link:active {
+  background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%) !important;
+  color: #ffffff !important;
+  border-color: rgba(147, 178, 252, 0.55) !important;
+  box-shadow: 0 6px 18px -4px rgba(30, 58, 138, 0.75) !important;
+}
+
+/* Top Navbar Theme Toggle Button (Light & Dark Mode — Dark Navy Bluish Symbol & Border) */
+.navbar #themeToggleBtn {
+  position: relative;
+  width: 2.4rem !important;
+  height: 2.4rem !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0 !important;
+  color: #1e3a8a !important;
+  background: rgba(219, 234, 254, 0.72) !important;
+  border: 1.5px solid rgba(30, 58, 138, 0.55) !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12) !important;
+  transition: all 0.2s ease !important;
+}
+
+.navbar #themeToggleBtn i,
+.navbar #themeToggleBtn svg {
+  display: none !important;
+}
+
+.navbar #themeToggleBtn::before {
+  content: "\263E";
+  font-size: 1.05rem;
+  line-height: 1;
+  color: #1e3a8a;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.navbar #themeToggleBtn:hover {
+  background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%) !important;
+  border-color: rgba(147, 178, 252, 0.75) !important;
+  color: #93c5fd !important;
+  transform: translateY(-1px);
+}
+
+.navbar #themeToggleBtn:hover::before {
+  color: #93c5fd;
+  transform: rotate(-12deg);
+}
+
+body.dark-mode .navbar #themeToggleBtn {
+  color: #93c5fd !important;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(23, 37, 84, 0.85) 100%) !important;
+  border: 1.5px solid rgba(96, 165, 250, 0.52) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55) !important;
+}
+
+body.dark-mode .navbar #themeToggleBtn::before {
+  content: "\263D";
+  color: #93c5fd;
+}
+
+body.dark-mode .navbar #themeToggleBtn:hover {
+  background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%) !important;
+  border-color: rgba(147, 197, 253, 0.85) !important;
+  color: #bfdbfe !important;
+  box-shadow: 0 6px 16px -4px rgba(30, 58, 138, 0.8) !important;
+}
+
+body.dark-mode .navbar #themeToggleBtn:hover::before {
+  color: #bfdbfe;
+}
+
+body.dark-mode .navbar-toggler {
+  border-color: var(--dm-border-hover) !important;
+}
+
+body.dark-mode .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* 3. SEARCH BAR (NO BLUE GAP/BORDER BETWEEN INPUT & BUTTON) */
+body .navbar form:not(.signup-form):not(.login-form):not(.auth-form):not([action*="signup"]):not([action*="login"]),
+html.dark-mode body.dark-mode .navbar form:not(.signup-form):not(.login-form):not(.auth-form):not([action*="signup"]):not([action*="login"]),
+html.dark-mode body.dark-mode .navbar form:has(.search-inp),
+.navbar .search-form,
+html.dark-mode body.dark-mode .navbar .search-form {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html.dark-mode body.dark-mode .navbar form::before,
+html.dark-mode body.dark-mode .navbar form::after,
+html.dark-mode body.dark-mode .navbar .search-inp::before,
+html.dark-mode body.dark-mode .navbar .search-inp::after,
+html.dark-mode body.dark-mode .navbar .search-btn::before,
+html.dark-mode body.dark-mode .navbar .search-btn::after {
+  content: none !important;
+  display: none !important;
+}
+
+.navbar .search-inp {
+  border-radius: 999px !important;
+}
+
+.navbar .search-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.4rem;
+  border-radius: 999px !important;
+  white-space: nowrap;
+}
+
+body.dark-mode .search-inp,
+body.dark-mode .navbar input[type="search"] {
+  background: var(--dm-input-bg) !important;
+  color: #f9fafb !important;
+  border: 1px solid var(--dm-border) !important;
+}
+
+body.dark-mode .search-inp::placeholder {
+  color: var(--dm-text-muted) !important;
+}
+
+body.dark-mode .search-btn {
+  background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(147, 178, 252, 0.48) !important;
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.75) !important;
+  transition: all 0.2s ease !important;
+}
+
+body.dark-mode .search-btn:hover {
+  background: linear-gradient(135deg, #2548ad 0%, #1e3a8a 100%) !important;
+  border-color: rgba(191, 219, 254, 0.78) !important;
+  box-shadow: 0 6px 18px -4px rgba(30, 58, 138, 0.85) !important;
+}
+
+body.dark-mode .search-btn:active {
+  transform: scale(0.97);
+}
+
+/* 4. CATEGORY FILTER CAPSULE BAR */
+body.dark-mode .category-subnav,
+body.dark-mode .category-subnav.smart-scroll-nav.is-stuck {
+  background: rgba(20, 24, 32, 0.86) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  border: 1.5px solid var(--dm-border) !important;
+  box-shadow: var(--dm-shadow) !important;
+}
+
+body.dark-mode .filter {
+  color: #d1d5db !important;
+  transition: all 0.2s ease !important;
+}
+
+body.dark-mode .filter i,
+body.dark-mode .filter span {
+  color: inherit !important;
+}
+
+body.dark-mode .filter:hover,
+body.dark-mode .filter:focus-visible {
+  background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border-color: rgba(147, 178, 252, 0.55) !important;
+  box-shadow: 0 6px 18px -4px rgba(30, 58, 138, 0.75) !important;
+}
+
+body.dark-mode .filter.active-filter,
+body.dark-mode .filter.active,
+body.dark-mode .filter:active {
+  background: linear-gradient(135deg, #2548ad 0%, #172554 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border-color: rgba(191, 219, 254, 0.8) !important;
+  box-shadow: 0 8px 22px -4px rgba(30, 58, 138, 0.9) !important;
+}
+
+body.dark-mode .filter:hover i,
+body.dark-mode .filter:hover span,
+body.dark-mode .filter.active-filter i,
+body.dark-mode .filter.active-filter span,
+body.dark-mode .filter.active i,
+body.dark-mode .filter.active span {
+  color: #ffffff !important;
+}
+
+/* 5. ALL CARDS (Listings Grid, Show Page, Review Box, Forms, Auth) */
+body.dark-mode .card,
+body.dark-mode .listing-card,
+body.dark-mode .show-card,
+body.dark-mode .review-card,
+body.dark-mode .review-form-card,
+body.dark-mode .form-card,
+body.dark-mode .auth-card {
+  background: var(--dm-surface) !important;
+  backdrop-filter: blur(16px) !important;
+  color: var(--dm-text) !important;
+  border: 1px solid var(--dm-border) !important;
+  box-shadow: var(--dm-shadow) !important;
+}
+
+body.dark-mode .listing-card:hover {
+  border-color: var(--dm-border-hover) !important;
+  box-shadow: 0 16px 34px -8px rgba(0, 0, 0, 0.92) !important;
+}
+
+body.dark-mode .card-body,
+body.dark-mode .card-title,
+body.dark-mode .card-text,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6,
+body.dark-mode label,
+body.dark-mode p,
+body.dark-mode li,
+body.dark-mode b,
+body.dark-mode strong {
+  color: var(--dm-text) !important;
+}
+
+body.dark-mode .text-muted,
+body.dark-mode .tax-info,
+body.dark-mode small {
+  color: var(--dm-text-muted) !important;
+}
+
+/* Flash / Toast Messages */
+body.dark-mode .alert,
+body.dark-mode .flash-toast {
+  background: var(--dm-surface-elevated) !important;
+  color: #f9fafb !important;
+  border: 1px solid var(--dm-border-hover) !important;
+  box-shadow: var(--dm-shadow) !important;
+}
+
+/* 6. FORM INPUTS, SELECTS, TEXTAREAS & FILE UPLOAD */
+html.dark-mode body.dark-mode .form-control,
+html.dark-mode body.dark-mode .form-select,
+html.dark-mode body.dark-mode textarea,
+html.dark-mode body.dark-mode textarea.form-control,
+html.dark-mode body.dark-mode #comment,
+html.dark-mode body.dark-mode input[type="text"],
+html.dark-mode body.dark-mode input[type="number"],
+html.dark-mode body.dark-mode input[type="password"],
+html.dark-mode body.dark-mode input[type="email"],
+html.dark-mode body.dark-mode input[type="search"],
+html.dark-mode body.dark-mode input[type="file"] {
+  background: var(--dm-input-bg) !important;
+  background-color: var(--dm-input-bg) !important;
+  color: #f9fafb !important;
+  caret-color: #f9fafb !important;
+  border: 1px solid var(--dm-border) !important;
+}
+
+html.dark-mode body.dark-mode .form-control::placeholder,
+html.dark-mode body.dark-mode textarea::placeholder,
+html.dark-mode body.dark-mode input::placeholder {
+  color: var(--dm-text-muted) !important;
+  opacity: 0.8 !important;
+}
+
+html.dark-mode body.dark-mode .form-control:focus,
+html.dark-mode body.dark-mode .form-select:focus,
+html.dark-mode body.dark-mode textarea:focus,
+html.dark-mode body.dark-mode textarea.form-control:focus,
+html.dark-mode body.dark-mode #comment:focus,
+html.dark-mode body.dark-mode input:focus {
+  background: #141820 !important;
+  background-color: #141820 !important;
+  color: #ffffff !important;
+  border-color: var(--dm-border-active) !important;
+  box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.12) !important;
+}
+
+body.dark-mode select option {
+  background-color: #141820;
+  color: #f9fafb;
+}
+
+body.dark-mode input[type="file"].form-control::file-selector-button,
+body.dark-mode input[type="file"]::file-selector-button {
+  background: var(--dm-btn-bg) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--dm-border-hover) !important;
+  transition: all 0.2s ease !important;
+}
+
+body.dark-mode input[type="file"].form-control::file-selector-button:hover,
+body.dark-mode input[type="file"]::file-selector-button:hover {
+  background: var(--dm-btn-hover) !important;
+  border-color: var(--dm-border-active) !important;
+}
+
+/* 7. ACTION BUTTONS (Add, Edit, Delete, Submit) */
+body.dark-mode .btn-dark,
+body.dark-mode .add-btn,
+body.dark-mode .edit-btn,
+body.dark-mode .delete-btn,
+body.dark-mode .review-submit-btn {
+  background: var(--dm-btn-bg) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--dm-border-hover) !important;
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.75) !important;
+  transition: all 0.2s ease !important;
+}
+
+body.dark-mode .btn-dark:hover,
+body.dark-mode .add-btn:hover,
+body.dark-mode .edit-btn:hover,
+body.dark-mode .delete-btn:hover,
+body.dark-mode .review-submit-btn:hover {
+  background: var(--dm-btn-hover) !important;
+  border-color: var(--dm-border-active) !important;
+  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.9) !important;
+}
+
+body.dark-mode .btn-dark:active,
+body.dark-mode .add-btn:active,
+body.dark-mode .edit-btn:active,
+body.dark-mode .delete-btn:active,
+body.dark-mode .review-submit-btn:active {
+  background: var(--dm-btn-active) !important;
+  transform: scale(0.98);
+}
+
+/* 8. MAP & ZOOM (+ / -) CONTROLS */
+body.dark-mode #map {
+  border: 1px solid var(--dm-border) !important;
+  box-shadow: var(--dm-shadow) !important;
+}
+
+body.dark-mode .mapboxgl-ctrl-group,
+body.dark-mode .wanderlust-center-zoom {
+  background: rgba(20, 24, 34, 0.92) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.85) !important;
+}
+
+body.dark-mode .mapboxgl-ctrl-group button,
+body.dark-mode .wanderlust-center-zoom button {
+  background-color: transparent !important;
+  color: #ffffff !important;
+  width: 34px !important;
+  height: 34px !important;
+  transition: background-color 0.2s ease !important;
+}
+
+body.dark-mode .mapboxgl-ctrl-group button + button,
+body.dark-mode .wanderlust-center-zoom button + button {
+  border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+body.dark-mode .mapboxgl-ctrl-zoom-in .mapboxgl-ctrl-icon,
+body.dark-mode .mapboxgl-ctrl-zoom-out .mapboxgl-ctrl-icon,
+body.dark-mode .mapboxgl-ctrl-compass .mapboxgl-ctrl-icon {
+  filter: invert(1) brightness(1.8) !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .mapboxgl-ctrl-group button:hover,
+body.dark-mode .wanderlust-center-zoom button:hover {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+body.dark-mode .mapboxgl-popup-content {
+  background: rgba(20, 24, 32, 0.96) !important;
+  color: #f3f4f6 !important;
+  border: 1px solid var(--dm-border-hover);
+}
+
+body.dark-mode .mapboxgl-popup-tip {
+  border-top-color: rgba(20, 24, 32, 0.96) !important;
+}
+
+/* 9. FOOTER */
+body.dark-mode footer,
+body.dark-mode .f-info {
+  background: rgba(13, 16, 22, 0.95) !important;
+  color: #d1d5db !important;
+  border-top: 1px solid var(--dm-border) !important;
+}
+
+body.dark-mode .f-info-links a,
+body.dark-mode .f-info-socials i {
+  color: #d1d5db !important;
+  transition: color 0.2s ease !important;
+}
+
+body.dark-mode .f-info-links a:hover,
+body.dark-mode .f-info-socials i:hover {
+  color: #ffffff !important;
+}
+
+/* =========================================================================
+   10. RESPONSIVE NAVBAR & PAGE LAYOUT (DESKTOP, TABLET & MOBILE)
+   Desktop: WanderLust | Explore | Add new Listing | Auth  ---  Search | DarkMode
+   Mobile:  Row 1: WanderLust + DarkMode | Row 2: Pill Search + Circle Icon + Menu
+   ========================================================================= */
+.mobile-search-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar .nav-main-links .nav-link {
+  white-space: nowrap;
+}
+
+/* ---------------- DESKTOP (>= 992px) ---------------- */
+@media (min-width: 992px) {
+  .navbar > .container-fluid {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    gap: 0.6rem !important;
+    width: 100% !important;
+  }
+
+  .navbar .navbar-brand,
+  .navbar .brand-mark {
+    order: 1 !important;
+    flex: 0 0 auto !important;
+    margin-right: 0.5rem !important;
+  }
+
+  .navbar .navbar-collapse {
+    order: 2 !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-grow: 0 !important;
+    flex-basis: auto !important;
+    width: auto !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+  }
+
+  .nav-main-links {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .navbar .mobile-search-row {
+    order: 3 !important;
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+  }
+
+  .navbar .mobile-search-row .navbar-toggler {
+    display: none !important;
+  }
+
+  .navbar #themeToggleBtn {
+    order: 4 !important;
+    flex: 0 0 auto !important;
+    margin-left: 0.35rem !important;
+    margin-right: 0 !important;
+  }
+
+  .navbar .search-inp {
+    width: 220px;
+  }
+}
+
+/* Compact Desktop / Small Laptops (992px - 1199px) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar {
+    padding: 0.45rem 0.9rem !important;
+  }
+
+  .navbar .nav-main-links .nav-link {
+    font-size: 0.88rem;
+    padding: 0.4rem 0.7rem !important;
+  }
+
+  .navbar .search-inp {
+    width: 165px;
+    font-size: 0.88rem;
+  }
+
+  .navbar .search-btn {
+    padding: 0.45rem 0.85rem !important;
+    font-size: 0.88rem;
+  }
+}
+
+/* ---------------- TABLET & MOBILE (<= 991.98px) ---------------- */
+@media (max-width: 991.98px) {
+  body {
+    padding-top: 7.35rem !important;
+  }
+
+  .category-subnav,
+  .category-subnav.smart-scroll-nav.is-stuck {
+    top: 7.15rem !important;
+    max-width: 95%;
+    border-radius: 24px;
+  }
+
+  .navbar {
+    padding: 0.55rem 0.9rem 0.65rem !important;
+  }
+
+  .navbar > .container-fluid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    row-gap: 0.55rem;
+    padding: 0 !important;
+  }
+
+  /* Row 1: WanderLust Left + Dark Mode Right */
+  .navbar .navbar-brand,
+  .navbar .brand-mark {
+    order: 1 !important;
+    flex: 0 1 auto !important;
+    margin-right: 0 !important;
+    padding: 0.1rem 0 !important;
+  }
+
+  .navbar #themeToggleBtn {
+    order: 2 !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    width: 2.3rem !important;
+    height: 2.3rem !important;
+  }
+
+  /* Row 2: Pill Search Input + Circular Search Icon + Clean Hamburger */
+  .mobile-search-row {
+    order: 3 !important;
+    flex: 0 0 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .mobile-search-row .search-form {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .mobile-search-row .search-inp {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    height: 40px !important;
+    padding: 0.45rem 1rem !important;
+    font-size: 0.9rem !important;
+  }
+
+  .mobile-search-row .search-btn-text {
+    display: none !important;
+  }
+
+  .mobile-search-row .search-btn {
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    font-size: 0.95rem !important;
+  }
+
+  .mobile-search-row .navbar-toggler {
+    flex: 0 0 auto;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0.25rem 0.35rem !important;
+  }
+
+  body.dark-mode .mobile-search-row .navbar-toggler-icon {
+    filter: invert(1) brightness(2) !important;
+  }
+
+  /* Row 3: Dropdown Menu */
+  .navbar-collapse {
+    order: 4 !important;
+    flex: 0 0 100%;
+    width: 100%;
+  }
+
+  body.dark-mode .navbar-collapse {
+    margin-top: 0.55rem;
+    padding: 0.85rem;
+    border-radius: 16px;
+    background: rgba(18, 22, 30, 0.97) !important;
+    border: 1px solid var(--dm-border);
+  }
+
+  .nav-main-links {
+    width: 100%;
+    gap: 0.35rem;
+  }
+}
+
+/* Small Mobile Adjustments (<= 576px) */
+@media (max-width: 576px) {
+  body.dark-mode .container {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+}
+/* Top Navbar Theme Toggle Button (Light: Darker BG + Thick Dark Moon | Dark: Sleek Sun SVG | Dark Navy Bluish Border) */
+.navbar #themeToggleBtn {
+  position: relative;
+  width: 2.4rem !important;
+  height: 2.4rem !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0 !important;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(23, 37, 84, 0.82) 100%) !important;
+  border: 1.5px solid rgba(30, 58, 138, 0.75) !important;
+  outline: none !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22) !important;
+  transition: all 0.22s ease !important;
+}
+
+.navbar #themeToggleBtn i,
+.navbar #themeToggleBtn svg {
+  display: none !important;
+}
+
+/* Light Mode: Darker BG + Thick Moon Symbol */
+.navbar #themeToggleBtn::before {
+  content: "\263E";
+  font-size: 1.12rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #e2e8f0;
+  -webkit-text-stroke: 0.55px #e2e8f0;
+  transition: transform 0.25s ease, color 0.22s ease, -webkit-text-stroke 0.22s ease;
+}
+
+.navbar #themeToggleBtn:hover {
+  background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%) !important;
+  border-color: rgba(59, 130, 246, 0.85) !important;
+  transform: translateY(-1px);
+}
+
+.navbar #themeToggleBtn:hover::before {
+  color: #93c5fd;
+  -webkit-text-stroke: 0.3px #93c5fd;
+  transform: rotate(-12deg);
+}
+
+/* Dark Mode: Sleek Sun SVG Symbol + Dark Navy Bluish Border */
+body.dark-mode .navbar #themeToggleBtn {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.94) 0%, rgba(23, 37, 84, 0.85) 100%) !important;
+  border: 1.5px solid rgba(30, 58, 138, 0.78) !important;
+  outline: none !important;
+  box-shadow: 0 4px 12px rgba(2, 6, 23, 0.65) !important;
+}
+
+body.dark-mode .navbar #themeToggleBtn::before {
+  content: "";
+  width: 17px;
+  height: 17px;
+  display: block;
+  -webkit-text-stroke: 0px transparent;
+  background-color: #60a5fa;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+body.dark-mode .navbar #themeToggleBtn:hover {
+  background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%) !important;
+  border-color: rgba(59, 130, 246, 0.85) !important;
+  box-shadow: 0 6px 16px -4px rgba(23, 37, 84, 0.85) !important;
+}
+
+body.dark-mode .navbar #themeToggleBtn:hover::before {
+  background-color: #93c5fd;
+  transform: rotate(30deg);
+}

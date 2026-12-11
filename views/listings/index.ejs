@@ -1,0 +1,217 @@
+<% layout("/layouts/boilerplate") %>
+
+<%
+  const categories = [
+    { name: "All", icon: "fa-solid fa-layer-group" },
+    { name: "Trending", icon: "fa-solid fa-fire" },
+    { name: "Rooms", icon: "fa-solid fa-bed" },
+    { name: "Iconic Cities", icon: "fa-solid fa-mountain-city" },
+    { name: "Mountains", icon: "fa-solid fa-mountain" },
+    { name: "Castles", icon: "fa-solid fa-landmark" },
+    { name: "Amazing Pools", icon: "fa-solid fa-person-swimming" },
+    { name: "Camping", icon: "fa-solid fa-campground" },
+    { name: "Farms", icon: "fa-solid fa-cow" },
+    { name: "Arctic", icon: "fa-regular fa-snowflake" },
+    { name: "Domes", icon: "fa-solid fa-igloo" },
+    { name: "Boats", icon: "fa-solid fa-ship" }
+  ];
+
+  const currentCat = typeof activeCategory !== "undefined" ? activeCategory : "";
+  const currentSearch = typeof searchQuery !== "undefined" ? searchQuery : "";
+  const isAllSelected = currentCat === "All";
+  const headingText = isAllSelected
+    ? "All Listings"
+    : currentCat
+      ? `${currentCat} Listings`
+      : "Explore Listings";
+%>
+
+<nav class="category-subnav" aria-label="Listing categories">
+  <div id="filters" class="category-subnav-inner">
+    <% for (let cat of categories) {
+      const isAll = cat.name === "All";
+      const hrefUrl = isAll ? "/listings?category=All" : `/listings?category=${encodeURIComponent(cat.name)}`;
+      const isActive = currentCat === cat.name;
+    %>
+      <a
+        href="<%= hrefUrl %>"
+        data-category="<%= cat.name %>"
+        class="filter text-decoration-none <%= isActive ? 'active-filter' : '' %>"
+      >
+        <i class="<%= cat.icon %>"></i>
+        <span><%= cat.name %></span>
+      </a>
+    <% } %>
+  </div>
+</nav>
+
+<div class="listings-section-header">
+  <h3 id="activeCategoryTitle" class="listings-heading">
+    <%= headingText %>
+  </h3>
+</div>
+
+<% if (currentCat || currentSearch) { %>
+  <div id="filter-toast" class="wanderlust-center-toast" role="status">
+    <span class="toast-check-badge">
+      <i class="fa-solid fa-check"></i>
+    </span>
+    <span class="toast-message-text">
+      <% if (currentCat) { %>
+        Showing category: <b><%= currentCat %></b>
+      <% } else if (currentSearch) { %>
+        Showing results for: <b><%= currentSearch %></b>
+      <% } %>
+    </span>
+  </div>
+<% } %>
+
+<div class="row row-cols-lg-4 row-cols-md-3 row-cols-sm-2 mt-3">
+  <% for (let listing of allListings) { %>
+    <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark">
+      <div class="card col listing-card">
+        <img
+          src="<%= listing.image?.url || listing.image %>"
+          class="card-img-top"
+          alt="listing_image"
+          style="height: 20rem; object-fit: cover;"
+        />
+        <div class="card-img-overlay"></div>
+
+        <div class="card-body">
+          <p class="card-text">
+            <b><%= listing.title %></b> <br />
+            &#8377; <%= listing.price ? listing.price.toLocaleString("en-IN") : "N/A" %> / night
+          </p>
+        </div>
+      </div>
+    </a>
+  <% } %>
+</div>
+
+
+
+<script>
+  const filterToast = document.getElementById("filter-toast");
+  if (filterToast) {
+    setTimeout(() => {
+      filterToast.classList.add("toast-hide");
+      setTimeout(() => filterToast.remove(), 350);
+    }, 2400);
+  }
+
+  (function initSmartCategoryScroll() {
+    const subnav = document.querySelector(".category-subnav");
+    if (!subnav) return;
+
+    const spacer = document.createElement("div");
+    spacer.className = "category-subnav-spacer";
+    subnav.parentNode.insertBefore(spacer, subnav.nextSibling);
+
+    let lastScrollY = window.scrollY || window.pageYOffset || 0;
+    let initialTop = subnav.getBoundingClientRect().top + lastScrollY;
+    let ticking = false;
+    let idleHideTimer = null;
+    let isHovered = false;
+
+    function syncSpacerHeight() {
+      const rect = subnav.getBoundingClientRect();
+      if (rect.height > 0) {
+        spacer.style.height = `${Math.ceil(rect.height + 14)}px`;
+      }
+    }
+
+    function clearIdleTimer() {
+      if (idleHideTimer) {
+        clearTimeout(idleHideTimer);
+        idleHideTimer = null;
+      }
+    }
+
+    function scheduleAutoHide() {
+      clearIdleTimer();
+      idleHideTimer = setTimeout(() => {
+        const curY = window.scrollY || window.pageYOffset || 0;
+        if (!isHovered && curY > 75 && subnav.classList.contains("scroll-revealed")) {
+          subnav.classList.remove("scroll-revealed");
+          subnav.classList.add("scroll-hidden");
+        }
+      }, 1500);
+    }
+
+    function restoreNormalPosition() {
+      clearIdleTimer();
+      spacer.classList.remove("active");
+      subnav.classList.remove("scroll-revealed", "scroll-hidden");
+      requestAnimationFrame(() => {
+        const curY = window.scrollY || window.pageYOffset || 0;
+        initialTop = subnav.getBoundingClientRect().top + curY;
+      });
+    }
+
+    subnav.addEventListener("mouseenter", () => {
+      isHovered = true;
+      clearIdleTimer();
+    });
+
+    subnav.addEventListener("mouseleave", () => {
+      isHovered = false;
+      const curY = window.scrollY || window.pageYOffset || 0;
+      if (curY > 75 && subnav.classList.contains("scroll-revealed")) {
+        scheduleAutoHide();
+      }
+    });
+
+    function onScroll() {
+      const currentY = window.scrollY || window.pageYOffset || 0;
+      const deltaY = currentY - lastScrollY;
+
+      if (!spacer.classList.contains("active")) {
+        syncSpacerHeight();
+      }
+
+      if (currentY <= 75) {
+        if (subnav.classList.contains("scroll-revealed") || subnav.classList.contains("scroll-hidden")) {
+          restoreNormalPosition();
+        }
+        lastScrollY = currentY;
+        ticking = false;
+        return;
+      }
+
+      if (deltaY > 5 && currentY > initialTop + 20) {
+        clearIdleTimer();
+        spacer.classList.add("active");
+        subnav.classList.remove("scroll-revealed");
+        subnav.classList.add("scroll-hidden");
+      } else if (deltaY < -4) {
+        spacer.classList.add("active");
+        subnav.classList.remove("scroll-hidden");
+        subnav.classList.add("scroll-revealed");
+        scheduleAutoHide();
+      }
+
+      lastScrollY = currentY;
+      ticking = false;
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          window.requestAnimationFrame(onScroll);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("resize", () => {
+      syncSpacerHeight();
+      if (!subnav.classList.contains("scroll-revealed") && !subnav.classList.contains("scroll-hidden")) {
+        const curY = window.scrollY || window.pageYOffset || 0;
+        initialTop = subnav.getBoundingClientRect().top + curY;
+      }
+    });
+  })();
+</script>
