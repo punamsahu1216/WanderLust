@@ -13,6 +13,10 @@ const VALID_CATEGORIES = [
 ];
 
 function inferCategory(item, index) {
+  if (item.category && VALID_CATEGORIES.includes(item.category)) {
+    return item.category;
+  }
+
   const text = `${item.title || ""} ${item.description || ""} ${item.location || ""}`.toLowerCase();
 
   if (
@@ -124,6 +128,7 @@ const baseListings = [
     price: 1500,
     location: "Malibu",
     country: "United States",
+    category: "Boats",
   },
   {
     title: "Modern Loft in Downtown",
@@ -131,11 +136,12 @@ const baseListings = [
       "Stay in the heart of the city in this stylish loft apartment. Perfect for urban explorers!",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHRyYXZlbHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=60",
     },
     price: 1200,
     location: "New York City",
     country: "United States",
+    category: "Iconic Cities",
   },
   {
     title: "Mountain Retreat",
@@ -143,11 +149,12 @@ const baseListings = [
       "Unplug and unwind in this peaceful mountain cabin. Surrounded by nature, it's a perfect place to recharge.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8aG90ZWxzfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=60",
     },
     price: 1000,
     location: "Aspen",
     country: "United States",
+    category: "Mountains",
   },
   {
     title: "Historic Villa in Tuscany",
@@ -155,11 +162,12 @@ const baseListings = [
       "Experience the charm of Tuscany in this beautifully restored villa. Explore the rolling hills and vineyards.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8aG90ZWxzfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=60",
     },
     price: 2500,
     location: "Florence",
     country: "Italy",
+    category: "Farms",
   },
   {
     title: "Secluded Treehouse Getaway",
@@ -167,11 +175,12 @@ const baseListings = [
       "Live among the treetops in this unique treehouse retreat. A true nature lover's paradise.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGhvdGVsc3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=60",
     },
     price: 800,
     location: "Portland",
     country: "United States",
+    category: "Camping",
   },
   {
     title: "Beachfront Paradise",
@@ -179,11 +188,12 @@ const baseListings = [
       "Step out of your door onto the sandy beach. This beachfront condo offers the ultimate relaxation.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fGhvdGVsc3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=800&q=60",
     },
     price: 2000,
     location: "Cancun",
     country: "Mexico",
+    category: "Trending",
   },
   {
     title: "Rustic Cabin by the Lake",
@@ -191,11 +201,12 @@ const baseListings = [
       "Spend your days fishing and kayaking on the serene lake. This cozy cabin is perfect for outdoor enthusiasts.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fG1vdW50YWlufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=60",
     },
     price: 900,
     location: "Lake Tahoe",
     country: "United States",
+    category: "Mountains",
   },
   {
     title: "Luxury Penthouse with City Views",
@@ -203,11 +214,12 @@ const baseListings = [
       "Indulge in luxury living with panoramic city views from this stunning penthouse apartment.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1622396481328-9b1b78cdd9fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8c2t5JTIwdmFjYXRpb258ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1622396481328-9b1b78cdd9fd?auto=format&fit=crop&w=800&q=60",
     },
     price: 3500,
     location: "Los Angeles",
     country: "United States",
+    category: "Iconic Cities",
   },
   {
     title: "Ski-In/Ski-Out Chalet",
@@ -215,11 +227,12 @@ const baseListings = [
       "Hit the slopes right from your doorstep in this ski-in/ski-out chalet in the Swiss Alps.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1502784444187-359ac186c5bb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHNreSUyMHZhY2F0aW9ufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1502784444187-359ac186c5bb?auto=format&fit=crop&w=800&q=60",
     },
     price: 3000,
     location: "Verbier",
     country: "Switzerland",
+    category: "Arctic",
   },
   {
     title: "Safari Lodge in the Serengeti",
@@ -227,11 +240,12 @@ const baseListings = [
       "Experience the thrill of the wild in a comfortable safari lodge. Witness the Great Migration up close.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjl8fG1vdW50YWlufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=800&q=60",
     },
     price: 4000,
     location: "Serengeti National Park",
     country: "Tanzania",
+    category: "Camping",
   },
   {
     title: "Historic Canal House",
@@ -239,11 +253,12 @@ const baseListings = [
       "Stay in a piece of history in this beautifully preserved canal house in Amsterdam's iconic district.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y2FtcGluZ3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=60",
     },
     price: 1800,
     location: "Amsterdam",
     country: "Netherlands",
+    category: "Boats",
   },
   {
     title: "Private Island Retreat",
@@ -251,11 +266,12 @@ const baseListings = [
       "Have an entire island to yourself for a truly exclusive and unforgettable vacation experience.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1618140052121-39fc6db33972?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bG9kZ2V8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1618140052121-39fc6db33972?auto=format&fit=crop&w=800&q=60",
     },
     price: 10000,
     location: "Fiji",
     country: "Fiji",
+    category: "Trending",
   },
   {
     title: "Charming Cottage in the Cotswolds",
@@ -263,11 +279,12 @@ const baseListings = [
       "Escape to the picturesque Cotswolds in this quaint and charming cottage with a thatched roof.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1602088113235-229c19758e9f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8YmVhY2glMjB2YWNhdGlvbnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1602088113235-229c19758e9f?auto=format&fit=crop&w=800&q=60",
     },
     price: 1200,
     location: "Cotswolds",
     country: "United Kingdom",
+    category: "Farms",
   },
   {
     title: "Historic Brownstone in Boston",
@@ -275,11 +292,12 @@ const baseListings = [
       "Step back in time in this elegant historic brownstone located in the heart of Boston.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1533619239233-6280475a633a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fHNreSUyMHZhY2F0aW9ufGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1533619239233-6280475a633a?auto=format&fit=crop&w=800&q=60",
     },
     price: 2200,
     location: "Boston",
     country: "United States",
+    category: "Iconic Cities",
   },
   {
     title: "Beachfront Bungalow in Bali",
@@ -287,11 +305,12 @@ const baseListings = [
       "Relax on the sandy shores of Bali in this beautiful beachfront bungalow with a private pool.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1602391833977-358a52198938?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzJ8fGNhbXBpbmd8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1602391833977-358a52198938?auto=format&fit=crop&w=800&q=60",
     },
     price: 1800,
     location: "Bali",
     country: "Indonesia",
+    category: "Amazing Pools",
   },
   {
     title: "Mountain View Cabin in Banff",
@@ -299,11 +318,12 @@ const baseListings = [
       "Enjoy breathtaking mountain views from this cozy cabin in the Canadian Rockies.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1521401830884-6c03c1c87ebb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGxvZGdlfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1521401830884-6c03c1c87ebb?auto=format&fit=crop&w=800&q=60",
     },
     price: 1500,
     location: "Banff",
     country: "Canada",
+    category: "Mountains",
   },
   {
     title: "Art Deco Apartment in Miami",
@@ -311,11 +331,12 @@ const baseListings = [
       "Step into the glamour of the 1920s in this stylish Art Deco apartment in South Beach.",
     image: {
       filename: "listingimage",
-      url: "https://plus.unsplash.com/premium_photo-1670963964797-942df1804579?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGxvZGdlfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+      url: "https://plus.unsplash.com/premium_photo-1670963964797-942df1804579?auto=format&fit=crop&w=800&q=60",
     },
     price: 1600,
     location: "Miami",
     country: "United States",
+    category: "Rooms",
   },
   {
     title: "Tropical Villa in Phuket",
@@ -323,11 +344,12 @@ const baseListings = [
       "Escape to a tropical paradise in this luxurious villa with a private infinity pool in Phuket.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1470165301023-58dab8118cc9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fGxvZGdlfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1470165301023-58dab8118cc9?auto=format&fit=crop&w=800&q=60",
     },
     price: 3000,
     location: "Phuket",
     country: "Thailand",
+    category: "Amazing Pools",
   },
   {
     title: "Historic Castle in Scotland",
@@ -335,11 +357,12 @@ const baseListings = [
       "Live like royalty in this historic castle in the Scottish Highlands. Explore the rugged beauty of the area.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1585543805890-6051f7829f98?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fGJlYWNoJTIwdmFjYXRpb258ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1585543805890-6051f7829f98?auto=format&fit=crop&w=800&q=60",
     },
     price: 4000,
     location: "Scottish Highlands",
     country: "United Kingdom",
+    category: "Castles",
   },
   {
     title: "Desert Oasis in Dubai",
@@ -347,11 +370,12 @@ const baseListings = [
       "Experience luxury in the middle of the desert in this opulent oasis in Dubai with a private pool.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1518684079-3c830dcef090?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZHViYWl8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=800&q=60",
     },
     price: 5000,
     location: "Dubai",
     country: "United Arab Emirates",
+    category: "Trending",
   },
   {
     title: "Rustic Log Cabin in Montana",
@@ -359,11 +383,12 @@ const baseListings = [
       "Unplug and unwind in this cozy log cabin surrounded by the natural beauty of Montana.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1586375300773-8384e3e4916f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fGxvZGdlfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1586375300773-8384e3e4916f?auto=format&fit=crop&w=800&q=60",
     },
     price: 1100,
     location: "Montana",
     country: "United States",
+    category: "Mountains",
   },
   {
     title: "Beachfront Villa in Greece",
@@ -371,11 +396,12 @@ const baseListings = [
       "Enjoy the crystal-clear waters of the Mediterranean in this beautiful beachfront villa on a Greek island.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8dmlsbGF8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?auto=format&fit=crop&w=800&q=60",
     },
     price: 2500,
     location: "Mykonos",
     country: "Greece",
+    category: "Boats",
   },
   {
     title: "Eco-Friendly Treehouse Retreat",
@@ -383,11 +409,12 @@ const baseListings = [
       "Stay in an eco-friendly treehouse nestled in the forest. It's the perfect escape for nature lovers.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1488462237308-ecaa28b729d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8c2t5JTIwdmFjYXRpb258ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1488462237308-ecaa28b729d7?auto=format&fit=crop&w=800&q=60",
     },
     price: 750,
     location: "Costa Rica",
     country: "Costa Rica",
+    category: "Camping",
   },
   {
     title: "Historic Cottage in Charleston",
@@ -395,11 +422,12 @@ const baseListings = [
       "Experience the charm of historic Charleston in this beautifully restored cottage with a private garden.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1587381420270-3e1a5b9e6904?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGxvZGdlfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1587381420270-3e1a5b9e6904?auto=format&fit=crop&w=800&q=60",
     },
     price: 1600,
     location: "Charleston",
     country: "United States",
+    category: "Rooms",
   },
   {
     title: "Modern Apartment in Tokyo",
@@ -407,11 +435,12 @@ const baseListings = [
       "Explore the vibrant city of Tokyo from this modern and centrally located apartment.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1480796927426-f609979314bd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fHRva3lvfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1480796927426-f609979314bd?auto=format&fit=crop&w=800&q=60",
     },
     price: 2000,
     location: "Tokyo",
     country: "Japan",
+    category: "Iconic Cities",
   },
   {
     title: "Lakefront Cabin in New Hampshire",
@@ -419,11 +448,12 @@ const baseListings = [
       "Spend your days by the lake in this cozy cabin in the scenic White Mountains of New Hampshire.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1578645510447-e20b4311e3ce?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NDF8fGNhbXBpbmd8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1578645510447-e20b4311e3ce?auto=format&fit=crop&w=800&q=60",
     },
     price: 1200,
     location: "New Hampshire",
     country: "United States",
+    category: "Arctic",
   },
   {
     title: "Luxury Villa in the Maldives",
@@ -431,11 +461,12 @@ const baseListings = [
       "Indulge in luxury in this overwater villa in the Maldives with stunning views of the Indian Ocean.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bGFrZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=800&q=60",
     },
     price: 6000,
     location: "Maldives",
     country: "Maldives",
+    category: "Boats",
   },
   {
     title: "Ski Chalet in Aspen",
@@ -443,11 +474,12 @@ const baseListings = [
       "Hit the slopes in style with this luxurious ski chalet in the world-famous Aspen ski resort.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGxha2V8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=800&q=60",
     },
     price: 4000,
     location: "Aspen",
     country: "United States",
+    category: "Mountains",
   },
   {
     title: "Secluded Beach House in Costa Rica",
@@ -455,11 +487,12 @@ const baseListings = [
       "Escape to a secluded beach house on the Pacific coast of Costa Rica. Surf, relax, and unwind.",
     image: {
       filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YmVhY2glMjBob3VzZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
+      url: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=800&q=60",
     },
     price: 1800,
     location: "Costa Rica",
     country: "Costa Rica",
+    category: "Boats",
   },
   {
     title: "Infinity Pool Sanctuary Resort",
@@ -472,6 +505,7 @@ const baseListings = [
     price: 3400,
     location: "Ubud",
     country: "Indonesia",
+    category: "Amazing Pools",
   },
   {
     title: "Grand Courtyard Boutique Hotel",
@@ -484,6 +518,7 @@ const baseListings = [
     price: 2600,
     location: "Jaipur",
     country: "India",
+    category: "Iconic Cities",
   },
   {
     title: "Candlelit Terrace Coastal Restaurant",
@@ -496,6 +531,7 @@ const baseListings = [
     price: 1400,
     location: "Lisbon",
     country: "Portugal",
+    category: "Trending",
   },
   {
     title: "Lagoon Palm Beach Resort",
@@ -508,6 +544,7 @@ const baseListings = [
     price: 3800,
     location: "Phuket",
     country: "Thailand",
+    category: "Amazing Pools",
   },
   {
     title: "Rooftop Pool & Sky Hotel",
@@ -520,6 +557,7 @@ const baseListings = [
     price: 2900,
     location: "Singapore",
     country: "Singapore",
+    category: "Iconic Cities",
   },
   {
     title: "Olive Grove Bistro & Kitchen",
@@ -532,6 +570,7 @@ const baseListings = [
     price: 1250,
     location: "Kyoto",
     country: "Japan",
+    category: "Farms",
   },
   {
     title: "Azure Lagoon Spa Resort",
@@ -544,6 +583,7 @@ const baseListings = [
     price: 4200,
     location: "Santorini",
     country: "Greece",
+    category: "Amazing Pools",
   },
   {
     title: "Velvet Lounge & Grill House",
@@ -556,6 +596,7 @@ const baseListings = [
     price: 1650,
     location: "Mumbai",
     country: "India",
+    category: "Trending",
   },
 ];
 
@@ -620,66 +661,82 @@ const adjectives = [
 const stayStyles = [
   {
     name: "Infinity Pool Villa",
+    category: "Amazing Pools",
     desc: "Relax beside a private temperature-controlled pool with panoramic views, plush sun loungers, and peaceful evening ambiance.",
   },
   {
     name: "Boutique Courtyard Hotel",
+    category: "Rooms",
     desc: "Stay in a refined boutique suite featuring courtyard gardens, warm hospitality, and curated local dining experiences.",
   },
   {
     name: "Rooftop Cafe & Bistro",
+    category: "Trending",
     desc: "Enjoy artisan coffee, wood-fired delicacies, and golden-hour views from an airy open-air terrace lounge.",
   },
   {
     name: "Lagoon Spa Resort",
+    category: "Amazing Pools",
     desc: "Rejuvenate at a tranquil resort surrounded by tropical palms, calm pools, wellness decks, and coastal breezes.",
   },
   {
     name: "Glasshouse Horizon Retreat",
+    category: "Domes",
     desc: "Wake up to floor-to-ceiling scenic views in a modern architectural stay designed for comfort and serenity.",
   },
   {
     name: "Waterfront Grill & Lounge",
+    category: "Boats",
     desc: "Dine and unwind right by the water with fresh coastal cuisine, ambient lantern lighting, and breezy decks.",
   },
   {
     name: "Timber & Pool Mountain Lodge",
+    category: "Mountains",
     desc: "Cozy luxury lodge combining warm wooden interiors, heated outdoor pools, and crisp mountain air.",
   },
   {
     name: "Heritage Palace Suite",
+    category: "Castles",
     desc: "Experience timeless elegance with carved stone arches, serene water fountains, and spacious luxury suites.",
   },
   {
     name: "Oceanfront Cabana Stay",
+    category: "Boats",
     desc: "Step onto soft sands right from your private deck with uninterrupted sea views and swaying palms.",
   },
   {
     name: "Botanical Garden Kitchen & Stay",
+    category: "Farms",
     desc: "Surrounded by lush greenery, offering farm-to-table dining, sunny patios, and peaceful rooms.",
   },
   {
     name: "Skyline Lap Pool Hotel",
+    category: "Iconic Cities",
     desc: "Contemporary city escape boasting an elevated rooftop swimming pool, sleek interiors, and vibrant night views.",
   },
   {
     name: "Cliffside Terrace Sanctuary",
+    category: "Trending",
     desc: "Perched high above scenic waters with private plunge pools, sunset decks, and quiet luxury.",
   },
   {
     name: "Artisan Bakery & Loft",
+    category: "Rooms",
     desc: "Warm sunlit loft above a charming European-style cafe serving fresh pastries and specialty brews.",
   },
   {
     name: "Desert Oasis Pool Camp",
+    category: "Camping",
     desc: "Luxury tented retreat with a serene oasis pool, lantern-lit dining, and clear stargazing skies.",
   },
   {
     name: "Lakeside Pavilion Resort",
+    category: "Domes",
     desc: "Peaceful waterfront pavilions with private jetties, infinity pools, and tranquil morning mist.",
   },
   {
     name: "Starlit Garden Dining House",
+    category: "Farms",
     desc: "Intimate open-air restaurant surrounded by fairy-lit trees, seasonal menus, and warm hospitality.",
   },
 ];
@@ -710,8 +767,10 @@ const destinations = [
 const rawListings = [...baseListings];
 const usedTitles = new Set(baseListings.map((item) => item.title));
 
+const maxPossible = adjectives.length * stayStyles.length;
 let i = 0;
-while (rawListings.length < 300) {
+
+while (rawListings.length < 300 && i < maxPossible) {
   const adj = adjectives[i % adjectives.length];
   const style = stayStyles[Math.floor(i / adjectives.length) % stayStyles.length];
   const dest = destinations[(i * 7 + Math.floor(i / 15)) % destinations.length];
@@ -732,6 +791,7 @@ while (rawListings.length < 300) {
       price,
       location: dest.location,
       country: dest.country,
+      category: style.category,
     });
   }
 
@@ -740,7 +800,7 @@ while (rawListings.length < 300) {
 
 const sampleListings = rawListings.map((item, idx) => ({
   ...item,
-  category: item.category || inferCategory(item, idx),
+  category: inferCategory(item, idx),
 }));
 
 module.exports = { data: sampleListings };
